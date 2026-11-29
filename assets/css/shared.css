@@ -927,7 +927,15 @@ button{cursor:pointer;font-family:var(--sans)}
 .coach3d-info{max-width:680px;margin:0 auto;padding:44px 40px 0;text-align:center;min-height:180px}
 .coach3d-pill{display:inline-block;border:1px solid rgba(116,194,188,.35);color:var(--teal);font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;padding:6px 18px;margin-bottom:18px;transition:opacity .3s ease}
 .coach3d-big-name{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(52px,8vw,96px);letter-spacing:.04em;line-height:.88;margin-bottom:18px;transition:opacity .3s ease}
-.coach3d-bio{font-size:14px;font-weight:300;color:var(--muted);line-height:1.85;max-width:500px;margin:0 auto 28px;transition:opacity .3s ease}
+.coach3d-bio{font-size:15px;font-weight:300;color:rgba(240,237,230,.72);line-height:1.75;max-width:600px;margin:0 auto 28px;text-align:left;transition:opacity .3s ease}
+.coach3d-bio p{margin:0 0 .9em}
+.coach3d-bio p:last-child{margin-bottom:0}
+.coach3d-bio .coach3d-bio-lead{font-size:17px;font-weight:400;color:rgba(240,237,230,.95);line-height:1.6;margin-bottom:1em}
+.coach3d-bio .coach3d-bio-lead:only-child{text-align:center}
+.coach3d-bio-rest.foldable{max-height:7.2em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);transition:max-height .45s ease}
+.coach3d-bio.open .coach3d-bio-rest.foldable{max-height:80em;-webkit-mask-image:none;mask-image:none}
+.coach3d-bio-toggle{display:block;margin:14px auto 0;background:transparent;border:1px solid rgba(116,194,188,.25);border-radius:var(--radius-pill,999px);color:var(--teal);font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:10px 22px;cursor:pointer;transition:border-color .2s,background .2s}
+.coach3d-bio-toggle:hover{border-color:var(--teal);background:rgba(116,194,188,.08)}
 .coach3d-ctabtn{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:13px 28px;cursor:pointer;font-family:var(--sans);transition:all .2s}
 .coach3d-ctabtn:hover{border-color:var(--teal);color:var(--teal)}
 .coach3d-thumbs{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px 0;flex-wrap:wrap}
@@ -941,7 +949,8 @@ button{cursor:pointer;font-family:var(--sans)}
   .coaches-section .section-label,.coaches-section .section-title{padding:0 20px}
   .coach3d-stage{--card-h:380px;--card-w:230px}
   .coach3d-info{padding:32px 20px 0}
-  .coach3d-bio{font-size:13px}
+  .coach3d-bio{font-size:14px}
+  .coach3d-bio .coach3d-bio-lead{font-size:16px}
 }
 
 /* ── REVIEWS (light section) ── */

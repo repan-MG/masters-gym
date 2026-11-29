@@ -1760,7 +1760,7 @@ initMobileCarousel('membershipsSecondary','membershipsSecondaryDots','.membershi
     pillEl.style.opacity = '0';
     setTimeout(function(){
       nameEl.textContent = c.name;
-      bioEl.textContent = c.bio;
+      renderBio(c.bio);
       pillEl.textContent = c.badge + ' — ' + c.discipline;
       nameEl.style.transition = 'opacity .35s ease';
       bioEl.style.transition = 'opacity .35s ease';
@@ -1769,6 +1769,55 @@ initMobileCarousel('membershipsSecondary','membershipsSecondaryDots','.membershi
       bioEl.style.opacity = '1';
       pillEl.style.opacity = '1';
     }, 140);
+  }
+
+  // Turns a Sanity bio into readable paragraphs, whatever line breaks the editor used.
+  // One line break or several both start a new paragraph; a long text with no breaks
+  // is grouped into paragraphs of a few sentences. The first paragraph becomes a lead,
+  // and long bios fold the rest behind a "Läs mer" toggle.
+  function bioParagraphs(text) {
+    var clean = String(text || '').replace(/\r/g, '').trim();
+    if (!clean) return [];
+    var paras = clean.split(/\n+/).map(function(s){ return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+    if (paras.length === 1 && paras[0].length > 280) {
+      // Split only where punctuation is followed by a space, so "kl. 18.10" stays whole.
+      var parts = paras[0].split(/([.!?]+["')\]]*)\s+/), sentences = [];
+      for (var k = 0; k < parts.length; k += 2) sentences.push(parts[k] + (parts[k + 1] || ''));
+      paras = [];
+      var buf = '';
+      sentences.forEach(function(sn, i){
+        sn = sn.trim();
+        if (i === 0) { paras.push(sn); return; }
+        if (buf && (buf + ' ' + sn).length > 260) { paras.push(buf); buf = sn; }
+        else { buf = buf ? buf + ' ' + sn : sn; }
+      });
+      if (buf) paras.push(buf);
+    }
+    return paras;
+  }
+  function renderBio(text) {
+    var paras = bioParagraphs(text);
+    bioEl.classList.remove('open');
+    if (!paras.length) { bioEl.innerHTML = ''; return; }
+    var html = '<p class="coach3d-bio-lead">' + esc(paras[0]) + '</p>';
+    var rest = paras.slice(1);
+    if (rest.length) {
+      var restLen = rest.join(' ').length;
+      var foldable = restLen > 220;
+      html += '<div class="coach3d-bio-rest' + (foldable ? ' foldable' : '') + '" id="coach3dBioRest">' + rest.map(function(r){ return '<p>' + esc(r) + '</p>'; }).join('') + '</div>';
+      if (foldable) {
+        var en = (typeof currentLang !== 'undefined' && currentLang === 'en');
+        html += '<button type="button" class="coach3d-bio-toggle" aria-expanded="false" aria-controls="coach3dBioRest">' + (en ? 'Read more' : 'Läs mer') + '</button>';
+      }
+    }
+    bioEl.innerHTML = html;
+    var btn = bioEl.querySelector('.coach3d-bio-toggle');
+    if (btn) btn.addEventListener('click', function(){
+      var open = bioEl.classList.toggle('open');
+      var en = (typeof currentLang !== 'undefined' && currentLang === 'en');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? (en ? 'Show less' : 'Visa mindre') : (en ? 'Read more' : 'Läs mer');
+    });
   }
 
   function goTo(idx) {
@@ -1824,9 +1873,10 @@ initMobileCarousel('membershipsSecondary','membershipsSecondaryDots','.membershi
     if(!list || !list.length) return;
     var sv=[], en=[];
     list.forEach(function(c){
-      if(!c.nameField) return;
-      sv.push({name:c.nameField, discipline:c.discipline_sv||'', bio:c.bio_sv||'', img:c.imageUrl||'', badge:c.badge_sv||'Coach'});
-      en.push({name:c.nameField, discipline:c.discipline_en||c.discipline_sv||'', bio:c.bio_en||c.bio_sv||'', img:c.imageUrl||'', badge:c.badge_en||c.badge_sv||'Coach'});
+      var nm=String(c.nameField||'').trim();
+      if(!nm) return;
+      sv.push({name:nm, discipline:c.discipline_sv||'', bio:c.bio_sv||'', img:c.imageUrl||'', badge:c.badge_sv||'Coach'});
+      en.push({name:nm, discipline:c.discipline_en||c.discipline_sv||'', bio:c.bio_en||c.bio_sv||'', img:c.imageUrl||'', badge:c.badge_en||c.badge_sv||'Coach'});
     });
     if(!sv.length) return;
     COACHES_SV = sv;
