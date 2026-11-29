@@ -934,6 +934,12 @@ button{cursor:pointer;font-family:var(--sans)}
 .coach3d-bio .coach3d-bio-lead:only-child{text-align:center}
 .coach3d-bio-rest.foldable{max-height:7.2em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);transition:max-height .45s ease}
 .coach3d-bio.open .coach3d-bio-rest.foldable{max-height:80em;-webkit-mask-image:none;mask-image:none}
+.coach3d-bio-quote{margin:1.2em 0;padding:2px 0 2px 18px;border-left:2px solid rgba(116,194,188,.5);font-style:italic;color:rgba(240,237,230,.9);font-size:16px;line-height:1.65}
+.coach3d-bio-h{font-size:10px!important;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--teal);margin:1.4em 0 .5em!important}
+.coach3d-bio-list{list-style:none;margin:1.2em 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.coach3d-bio-list li{border-left:2px solid rgba(116,194,188,.25);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:2px}
+.coach3d-bio-list-t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,237,230,.95)}
+.coach3d-bio-list-m{font-size:13px;color:var(--teal)}
 .coach3d-bio-toggle{display:block;margin:14px auto 0;background:transparent;border:1px solid rgba(116,194,188,.25);border-radius:var(--radius-pill,999px);color:var(--teal);font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:10px 22px;cursor:pointer;transition:border-color .2s,background .2s}
 .coach3d-bio-toggle:hover{border-color:var(--teal);background:rgba(116,194,188,.08)}
 .coach3d-ctabtn{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:13px 28px;cursor:pointer;font-family:var(--sans);transition:all .2s}
@@ -951,6 +957,7 @@ button{cursor:pointer;font-family:var(--sans)}
   .coach3d-info{padding:32px 20px 0}
   .coach3d-bio{font-size:14px}
   .coach3d-bio .coach3d-bio-lead{font-size:16px}
+  .coach3d-bio-list{grid-template-columns:1fr}
 }
 
 /* ── REVIEWS (light section) ── */

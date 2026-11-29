@@ -1771,40 +1771,79 @@ initMobileCarousel('membershipsSecondary','membershipsSecondaryDots','.membershi
     }, 140);
   }
 
-  // Turns a Sanity bio into readable paragraphs, whatever line breaks the editor used.
-  // One line break or several both start a new paragraph; a long text with no breaks
-  // is grouped into paragraphs of a few sentences. The first paragraph becomes a lead,
-  // and long bios fold the rest behind a "Läs mer" toggle.
-  function bioParagraphs(text) {
+  // Turns a Sanity bio into readable blocks, whatever line breaks the editor used.
+  // Every line break starts a new block. Short lines become a merit list (a title line
+  // followed by a line starting with a year is joined into one item), a short line
+  // followed by a long one becomes a small heading, lines in quotes become a quote,
+  // and a long text with no breaks is grouped into paragraphs of a few sentences.
+  // The first paragraph is the lead; long bios fold the rest behind "Läs mer".
+  function bioBlocks(text) {
     var clean = String(text || '').replace(/\r/g, '').trim();
     if (!clean) return [];
-    var paras = clean.split(/\n+/).map(function(s){ return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
-    if (paras.length === 1 && paras[0].length > 280) {
+    var lines = clean.split(/\n+/).map(function(s){ return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+    if (lines.length === 1 && lines[0].length > 280) {
       // Split only where punctuation is followed by a space, so "kl. 18.10" stays whole.
-      var parts = paras[0].split(/([.!?]+["')\]]*)\s+/), sentences = [];
+      var parts = lines[0].split(/([.!?]+["')\]\u201d]*)\s+/), sentences = [], buf = '';
       for (var k = 0; k < parts.length; k += 2) sentences.push(parts[k] + (parts[k + 1] || ''));
-      paras = [];
-      var buf = '';
+      lines = [];
       sentences.forEach(function(sn, i){
         sn = sn.trim();
-        if (i === 0) { paras.push(sn); return; }
-        if (buf && (buf + ' ' + sn).length > 260) { paras.push(buf); buf = sn; }
+        if (i === 0) { lines.push(sn); return; }
+        if (buf && (buf + ' ' + sn).length > 260) { lines.push(buf); buf = sn; }
         else { buf = buf ? buf + ' ' + sn : sn; }
       });
-      if (buf) paras.push(buf);
+      if (buf) lines.push(buf);
+      return lines.map(function(l){ return {type:'p', text:l}; });
     }
-    return paras;
+    function isShort(l){ return l.length <= 40 && !/[.!?:,;]$/.test(l); }
+    function isYear(l){ return /^\d{4}/.test(l); }
+    function isQuote(l){ return /^["\u201c\u201d\u201e\u00ab]/.test(l); }
+    var blocks = [];
+    function pushItem(item){
+      var last = blocks[blocks.length - 1];
+      if (last && last.type === 'list') last.items.push(item);
+      else blocks.push({type:'list', items:[item]});
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i], next = lines[i + 1];
+      if (isQuote(l)) { blocks.push({type:'quote', text:l}); continue; }
+      if (isShort(l) && !isYear(l)) {
+        if (next && isYear(next) && next.length <= 60) {
+          pushItem({title:l, meta:next.replace(/(\S)\(/g, '$1 (')}); i++; continue;
+        }
+        if (next && !isShort(next) && !isQuote(next)) { blocks.push({type:'h', text:l}); continue; }
+        pushItem({title:l, meta:''}); continue;
+      }
+      if (isYear(l) && l.length <= 60) { pushItem({title:l, meta:''}); continue; }
+      blocks.push({type:'p', text:l});
+    }
+    return blocks;
+  }
+  function blockHtml(b) {
+    if (b.type === 'quote') return '<blockquote class="coach3d-bio-quote">' + esc(b.text) + '</blockquote>';
+    if (b.type === 'h') return '<p class="coach3d-bio-h">' + esc(b.text) + '</p>';
+    if (b.type === 'list') return '<ul class="coach3d-bio-list">' + b.items.map(function(it){
+      return '<li><span class="coach3d-bio-list-t">' + esc(it.title) + '</span>' + (it.meta ? '<span class="coach3d-bio-list-m">' + esc(it.meta) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+    return '<p>' + esc(b.text) + '</p>';
+  }
+  function blockLen(b) {
+    if (b.type === 'list') return b.items.length * 45;
+    return b.text.length;
   }
   function renderBio(text) {
-    var paras = bioParagraphs(text);
+    var blocks = bioBlocks(text);
     bioEl.classList.remove('open');
-    if (!paras.length) { bioEl.innerHTML = ''; return; }
-    var html = '<p class="coach3d-bio-lead">' + esc(paras[0]) + '</p>';
-    var rest = paras.slice(1);
+    if (!blocks.length) { bioEl.innerHTML = ''; return; }
+    var html = '', rest = blocks;
+    if (blocks[0].type === 'p') {
+      html = '<p class="coach3d-bio-lead">' + esc(blocks[0].text) + '</p>';
+      rest = blocks.slice(1);
+    }
     if (rest.length) {
-      var restLen = rest.join(' ').length;
-      var foldable = restLen > 220;
-      html += '<div class="coach3d-bio-rest' + (foldable ? ' foldable' : '') + '" id="coach3dBioRest">' + rest.map(function(r){ return '<p>' + esc(r) + '</p>'; }).join('') + '</div>';
+      var restLen = rest.reduce(function(n, b){ return n + blockLen(b); }, 0);
+      var foldable = html && restLen > 220;
+      html += '<div class="coach3d-bio-rest' + (foldable ? ' foldable' : '') + '" id="coach3dBioRest">' + rest.map(blockHtml).join('') + '</div>';
       if (foldable) {
         var en = (typeof currentLang !== 'undefined' && currentLang === 'en');
         html += '<button type="button" class="coach3d-bio-toggle" aria-expanded="false" aria-controls="coach3dBioRest">' + (en ? 'Read more' : 'Läs mer') + '</button>';
