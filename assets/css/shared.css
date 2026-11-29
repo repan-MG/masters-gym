@@ -1366,3 +1366,13 @@ button{cursor:pointer;font-family:var(--sans)}
    Never put overflow on html itself: that breaks position:fixed in Safari. */
 @supports (overflow:clip){section,footer{overflow-x:clip}}
 .mobile-menu{overflow-x:hidden}
+/* Pass för alla (Våra pass): poster-style cards. Title bottom-left on a dark fade instead of
+   floating mid-photo over faces and arrows, with a teal 01 / 03 counter, and the photos lifted
+   to the same light grade as the rest of the pass photos. */
+.dropin-xf .finder3d-stage{counter-reset:dropin}
+.dropin-xf .finder3d-card{counter-increment:dropin}
+.dropin-xf .finder3d-card img{filter:grayscale(20%) sepia(6%) saturate(.95) contrast(1.05) brightness(.92)}
+.dropin-xf .finder3d-card-overlay{align-items:flex-end;justify-content:flex-start;padding:28px 28px 30px;background:linear-gradient(180deg,rgba(10,10,10,0) 38%,rgba(10,10,10,.35) 60%,rgba(10,10,10,.9) 100%)}
+.dropin-xf .finder3d-card-title{text-align:left;padding:0;font-size:clamp(40px,12vw,58px);letter-spacing:.015em;line-height:.88;background:none;-webkit-text-fill-color:#F0EDE6;color:#F0EDE6;filter:drop-shadow(0 2px 18px rgba(0,0,0,.5))}
+.dropin-xf .finder3d-card-title::before{content:"0" counter(dropin) " / 03";display:block;margin-bottom:12px;padding-bottom:12px;width:max-content;border-bottom:2px solid var(--teal,#74C1BB);font-family:var(--sans);font-style:normal;font-weight:700;font-size:11px;letter-spacing:.28em;line-height:1;-webkit-text-fill-color:var(--teal,#74C1BB);color:var(--teal,#74C1BB)}
+@media(min-width:769px){.dropin-xf .finder3d-card-title{font-size:64px;letter-spacing:.015em}.dropin-xf .finder3d-card-overlay{padding:32px 34px 36px}}
