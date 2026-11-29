@@ -100,13 +100,36 @@ try{(function(){
 
   // ── Live offer (Sanity) ──
   const SANITY_PROJECT_ID='9hvgh1q1', SANITY_DATASET='production';
-  let activeOffer=null;
+  // Every offer that is live right now (within its start/end dates) is shown. With more than one,
+  // the top banner rotates between them and the popup gets a switcher. activeOffer is always the
+  // one currently shown, so the popup, prefilled SMS and campaign tag follow whichever is on screen.
+  let activeOffer=null, allOffers=[], offerIdx=0, offerTimer=null;
   function fetchActiveOffer(){
-    const q=encodeURIComponent('*[_type=="offer"&&(!defined(startDate)||startDate<=now())&&(!defined(endDate)||endDate>=now())]|order(_createdAt desc)[0]{bannerText,detailText,bannerText_en,detailText_en,"imageUrl":mainImage.asset->url,"imageAlt":mainImage.alt}');
+    const q=encodeURIComponent('*[_type=="offer"&&(!defined(startDate)||startDate<=now())&&(!defined(endDate)||endDate>=now())]|order(_createdAt desc){bannerText,detailText,bannerText_en,detailText_en,"imageUrl":mainImage.asset->url,"imageAlt":mainImage.alt}');
     return fetch('https://'+SANITY_PROJECT_ID+'.apicdn.sanity.io/v2024-01-01/data/query/'+SANITY_DATASET+'?query='+q)
       .then(r=>r.json())
-      .then(d=>{ activeOffer=(d&&d.result)||null; renderOfferBanner(); })
+      .then(d=>{
+        allOffers=((d&&d.result)||[]).filter(o=>o&&o.bannerText);
+        offerIdx=0; activeOffer=allOffers[0]||null;
+        renderOfferBanner(); startOfferRotation();
+      })
       .catch(()=>{});
+  }
+  function showOffer(i){
+    if(!allOffers.length)return;
+    offerIdx=(i+allOffers.length)%allOffers.length;
+    activeOffer=allOffers[offerIdx];
+  }
+  function startOfferRotation(){
+    clearInterval(offerTimer);
+    if(allOffers.length<2)return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    offerTimer=setInterval(()=>{
+      const el=document.getElementById('offerBanner');
+      if(!el||document.hidden||el.matches(':hover')||el.contains(document.activeElement)||document.getElementById('offerModalOverlay'))return;
+      el.classList.add('is-switching');
+      setTimeout(()=>{ showOffer(offerIdx+1); renderOfferBanner(); el.classList.remove('is-switching'); },250);
+    },6000);
   }
   // English visitors get the _en fields when the gym has filled them in, else the Swedish text.
   function offerTitle(){ return (lang()==='en'&&activeOffer.bannerText_en)||activeOffer.bannerText; }
@@ -179,6 +202,21 @@ try{(function(){
     const el=document.getElementById('offerBanner');
     document.documentElement.style.setProperty('--banner-h', el ? el.offsetHeight+'px' : '0px');
   }
+  function offerBannerHtml(){
+    const n=allOffers.length;
+    const count=n>1?'<span class="offer-banner-count" aria-label="'+(lang()==='en'?'Offer ':'Erbjudande ')+(offerIdx+1)+' / '+n+'">'+allOffers.map((o,i)=>'<i'+(i===offerIdx?' class="on"':'')+'></i>').join('')+'</span>':'';
+    return '<span class="offer-banner-icon">\u2728</span><span class="offer-banner-text">'+esc(offerTitle())+'</span><span class="offer-banner-arrow">'+(lang()==='en'?'Read more':'Läs mer')+' &rarr;</span>'+count;
+  }
+  // With several offers, size the banner for the tallest one so the page never jumps when it rotates.
+  function lockOfferBannerHeight(el){
+    el.style.minHeight='';
+    if(allOffers.length<2)return;
+    const keep=offerIdx, cur=el.innerHTML; let max=0;
+    allOffers.forEach((o,i)=>{ showOffer(i); el.innerHTML=offerBannerHtml(); max=Math.max(max,el.offsetHeight); });
+    showOffer(keep); el.innerHTML=cur;
+    el.style.minHeight=max+'px';
+  }
+  window.addEventListener('resize',()=>{ const el=document.getElementById('offerBanner'); if(el&&allOffers.length>1){ lockOfferBannerHeight(el); syncOfferBannerHeight(); } });
   function renderOfferBanner(){
     let el=document.getElementById('offerBanner');
     if(!activeOffer||!activeOffer.bannerText){
@@ -197,7 +235,8 @@ try{(function(){
       el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openOfferModal(); } });
       window.addEventListener('resize',syncOfferBannerHeight);
     }
-    el.innerHTML='<span class="offer-banner-icon">\u2728</span><span class="offer-banner-text">'+esc(offerTitle())+'</span><span class="offer-banner-arrow">'+(lang()==='en'?'Read more':'Läs mer')+' &rarr;</span>';
+    el.innerHTML=offerBannerHtml();
+    lockOfferBannerHeight(el);
     syncOfferBannerHeight();
     window.addEventListener('load',syncOfferBannerHeight);
   }
@@ -205,20 +244,27 @@ try{(function(){
   // ── Offer popup modal ──
   function openOfferModal(){
     if(!activeOffer)return;
-    closeOfferModal();
+    const old=document.getElementById('offerModalOverlay'); if(old)old.remove();
+    document.removeEventListener('keydown',offerModalEscHandler);
     const detail=offerDetail();
     const overlay=document.createElement('div');
     overlay.id='offerModalOverlay';
     overlay.className='offer-modal-overlay';
+    const n=allOffers.length, en=lang()==='en';
+    const navHtml=n>1?'<div class="offer-modal-nav"><button type="button" data-offer-step="-1" aria-label="'+(en?'Previous offer':'Föregående erbjudande')+'">&larr;</button><span>'+(en?'Offer ':'Erbjudande ')+(offerIdx+1)+' '+(en?'of':'av')+' '+n+'</span><button type="button" data-offer-step="1" aria-label="'+(en?'Next offer':'Nästa erbjudande')+'">&rarr;</button></div>':'';
     const offerImg=safeUrl(activeOffer.imageUrl);
     const imgHtml=offerImg?'<img class="offer-modal-image" src="'+esc(offerImg)+'" alt="'+esc(activeOffer.imageAlt||'')+'">':'';
     overlay.innerHTML='<div class="offer-modal" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle">'+
       '<button class="offer-modal-close" aria-label="'+(lang()==='en'?'Close':'Stäng')+'">&times;</button>'+
       imgHtml+
-      '<div class="offer-modal-body"><h3 id="offerModalTitle">'+esc(offerTitle())+'</h3><p>'+esc(detail)+'</p>'+
+      '<div class="offer-modal-body">'+navHtml+'<h3 id="offerModalTitle">'+esc(offerTitle())+'</h3><p>'+esc(detail)+'</p>'+
       offerCtaHtml()+'</div></div>';
     document.body.appendChild(overlay);
-    requestAnimationFrame(()=>overlay.classList.add('open'));
+    if(old)overlay.classList.add('open','no-anim'); else requestAnimationFrame(()=>overlay.classList.add('open'));
+    overlay.querySelectorAll('[data-offer-step]').forEach(b=>b.addEventListener('click',()=>{
+      showOffer(offerIdx+Number(b.dataset.offerStep)); renderOfferBanner(); openOfferModal();
+      const again=document.querySelector('#offerModalOverlay [data-offer-step="'+b.dataset.offerStep+'"]'); if(again)again.focus();
+    }));
     overlay.querySelectorAll('[data-offer-form]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openOfferForm();}));
     overlay.addEventListener('click',e=>{ if(e.target===overlay)closeOfferModal(); });
     overlay.querySelector('.offer-modal-close').addEventListener('click',closeOfferModal);
@@ -229,9 +275,10 @@ try{(function(){
   // campaign so the gym can see which offer the lead came from. Both show the other route too.
   const OFFER_SMS_NUMBER='+46709427280';
   function offerSmsHref(){
+    const askAge=/ålder|\bage\b/i.test((activeOffer.detailText||'')+' '+(activeOffer.detailText_en||''));
     const body=lang()==='en'
-      ? 'Hi! I would like to book a free trial class. I saw this offer on your website: '+offerTitle()+'\nMy name is: '
-      : 'Hej! Jag vill boka en gratis provträning. Jag såg erbjudandet på hemsidan: '+offerTitle()+'\nMitt namn är: ';
+      ? 'Hi! I would like to book a free trial class. I saw this offer on your website: '+offerTitle()+'\nMy name is: '+(askAge?'\nMy age: ':'')
+      : 'Hej! Jag vill boka en gratis provträning. Jag såg erbjudandet på hemsidan: '+offerTitle()+'\nMitt namn är: '+(askAge?'\nMin ålder: ':'');
     return 'sms:'+OFFER_SMS_NUMBER+'?&body='+encodeURIComponent(body);
   }
   function isTouchPhone(){
@@ -476,10 +523,14 @@ try{(function(){
     body.appendChild(backBtn());
 
     if(key==='offers'){
-      if(activeOffer&&activeOffer.bannerText){
-        const detail=offerDetail();
-        body.insertAdjacentHTML('beforeend','<div class="gymbot-screen-title">'+esc(offerTitle())+'</div><p class="gymbot-screen-text">'+esc(detail)+'</p><div class="gymbot-screen-actions"><a href="sms:0709427280" class="gymbot-cta">'+t.offers_cta+'</a></div>');
-        body.querySelector('.gymbot-cta').addEventListener('click',closePanel);
+      if(allOffers.length){
+        const keep=offerIdx;
+        allOffers.forEach((o,i)=>{
+          showOffer(i);
+          body.insertAdjacentHTML('beforeend','<div class="gymbot-screen-title">'+esc(offerTitle())+'</div><p class="gymbot-screen-text">'+esc(offerDetail())+'</p><div class="gymbot-screen-actions"><a href="'+esc(offerSmsHref())+'" class="gymbot-cta">'+t.offers_cta+'</a></div>');
+        });
+        showOffer(keep);
+        body.querySelectorAll('.gymbot-cta').forEach(a=>a.addEventListener('click',closePanel));
       } else {
         const listHtml=t.offers_list.map(line=>'<li>'+line+'</li>').join('');
         body.insertAdjacentHTML('beforeend','<div class="gymbot-screen-title">'+t.offers_title+'</div><p class="gymbot-screen-text">'+t.offers_intro+'</p><ul class="gymbot-offer-list">'+listHtml+'</ul><p class="gymbot-screen-text">'+t.offers_note+'</p><div class="gymbot-screen-actions"><a href="sms:0709427280" class="gymbot-cta">'+t.offers_cta+'</a></div>');

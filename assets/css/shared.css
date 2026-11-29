@@ -68,6 +68,16 @@ button{cursor:pointer;font-family:var(--sans)}
 .offer-banner::before{content:'';position:absolute;top:0;left:-150%;width:60%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.09),transparent);animation:offerSheen 3.5s ease-in-out infinite}
 @keyframes offerSheen{0%{left:-60%}100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.offer-banner-icon,.offer-banner::before{animation:none}}
+.offer-banner>span{transition:opacity .25s ease}
+.offer-banner.is-switching>span{opacity:0}
+.offer-banner-count{display:inline-flex;gap:5px;align-items:center}
+.offer-banner-count i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .25s}
+.offer-banner-count i.on{background:var(--teal,#74C1BB)}
+.offer-modal-overlay.no-anim,.offer-modal-overlay.no-anim .offer-modal{transition:none}
+.offer-modal-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.offer-modal-nav button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(116,194,188,.35);background:transparent;color:var(--teal,#74C1BB);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.offer-modal-nav button:hover{background:rgba(116,194,188,.1)}
+.offer-modal:not(:has(.offer-modal-image)) .offer-modal-nav{padding-right:46px}
 @media(max-width:480px){.offer-banner{font-size:11px;padding:11px 14px;letter-spacing:.02em}.offer-banner-arrow{font-size:10px}}
 .build-banner strong,.build-banner a{color:rgba(255,255,255,.92);font-weight:600}
 .build-banner a{text-decoration:underline;text-underline-offset:2px}
