@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": "18156439876547509",
+      "img": "feeds/instagram/18156439876547509.jpg",
+      "url": "https://www.instagram.com/reel/DgVkjwYhVyt/",
+      "type": "VIDEO",
+      "caption": "Prova kickboxning och thaiboxning gratis på Kungsholmen! Nyfiken på att testa? Kom till Masters Gym under vecka 3 och 4 i januari 2027. Du…",
+      "timestamp": "2026-11-29T19:27:24+0000"
+    },
+    {
+      "id": "18114830633161512",
+      "img": "feeds/instagram/18114830633161512.jpg",
+      "url": "https://www.instagram.com/reel/DgUhVTwBA0T/",
+      "type": "VIDEO",
+      "caption": "God morgon, champs! Vilken dag på Swedish Open igår! Stort grattis till er som tog guld och silver. Ni visade ännu en gång vilken hög nivå…",
+      "timestamp": "2026-11-29T09:49:24+0000"
+    },
+    {
       "id": "18034947155681273",
       "img": "feeds/instagram/18034947155681273.jpg",
       "url": "https://www.instagram.com/p/Df4Roo1NrWQ/",
@@ -47,22 +63,6 @@
       "type": "CAROUSEL_ALBUM",
       "caption": "Lång text men värt att läsa!! Lucas resa – från 155 till 95 kg. En resa som fortfarande fortsätter! Lucas är 22 år och ett bra exempel på v…",
       "timestamp": "2026-10-09T07:56:11+0000"
-    },
-    {
-      "id": "18077752736387735",
-      "img": "feeds/instagram/18077752736387735.jpg",
-      "url": "https://www.instagram.com/p/DeJO0HutHFJ/",
-      "type": "IMAGE",
-      "caption": "Många av våra elever frågar oss vilken typ av handskar som passar bäst för träning? därför vill vi dela med oss av några Enkla tips att tän…",
-      "timestamp": "2026-10-06T07:26:08+0000"
-    },
-    {
-      "id": "18117942181947115",
-      "img": "feeds/instagram/18117942181947115.jpg",
-      "url": "https://www.instagram.com/p/Dd36WFGtzM3/",
-      "type": "IMAGE",
-      "caption": "Jag har varit fighter ungefär halva mitt liv inom kickboxning, thaiboxning och boxning. Den andra halvan har jag varit tränare för klubbar…",
-      "timestamp": "2026-09-29T15:23:43+0000"
     }
   ]
 }
