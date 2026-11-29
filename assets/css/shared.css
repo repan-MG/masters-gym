@@ -1183,6 +1183,9 @@ button{cursor:pointer;font-family:var(--sans)}
 .offer-modal-body p{margin:0 0 20px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.82);white-space:pre-line}
 .offer-modal-cta{display:inline-block;background:var(--teal,#74C1BB);color:#0a0a0a;font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding:12px 22px;border-radius:8px;text-decoration:none;transition:filter .15s ease}
 .offer-modal-cta:hover{filter:brightness(1.08)}
+.offer-modal-body .offer-modal-alt{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.6);white-space:normal}
+.offer-modal-alt a{color:var(--teal,#74C1BB);text-decoration:underline;text-underline-offset:2px}
+.offer-modal-body .offer-modal-alt{position:relative;z-index:1}
 .offer-modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:none;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background-color .15s ease;z-index:1}
 .offer-modal-close:hover{background:rgba(255,255,255,.22)}
 @media(max-width:480px){.offer-modal-body{padding:20px 18px 24px}.offer-modal-body h3{font-size:18px}}

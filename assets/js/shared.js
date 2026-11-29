@@ -36,6 +36,9 @@ function preselectPass(trigger){
   select.selectedIndex=0;return false;
 }
 function openModal(trigger){
+  const oldTag=document.getElementById('modal-kampanj');if(oldTag)oldTag.remove();
+  const sub=modal.querySelector('.modal-sub');
+  if(sub&&typeof translations!=='undefined'&&translations[currentLang]&&translations[currentLang].modal_sub)sub.textContent=translations[currentLang].modal_sub;
   preselectPass(trigger instanceof Element?trigger:null);
   lastFocusedBeforeModal=document.activeElement;
   modal.classList.add('active');document.body.style.overflow='hidden';
@@ -99,12 +102,17 @@ try{(function(){
   const SANITY_PROJECT_ID='9hvgh1q1', SANITY_DATASET='production';
   let activeOffer=null;
   function fetchActiveOffer(){
-    const q=encodeURIComponent('*[_type=="offer"&&(!defined(startDate)||startDate<=now())&&(!defined(endDate)||endDate>=now())]|order(_createdAt desc)[0]{bannerText,detailText,"imageUrl":mainImage.asset->url,"imageAlt":mainImage.alt}');
+    const q=encodeURIComponent('*[_type=="offer"&&(!defined(startDate)||startDate<=now())&&(!defined(endDate)||endDate>=now())]|order(_createdAt desc)[0]{bannerText,detailText,bannerText_en,detailText_en,"imageUrl":mainImage.asset->url,"imageAlt":mainImage.alt}');
     return fetch('https://'+SANITY_PROJECT_ID+'.apicdn.sanity.io/v2024-01-01/data/query/'+SANITY_DATASET+'?query='+q)
       .then(r=>r.json())
       .then(d=>{ activeOffer=(d&&d.result)||null; renderOfferBanner(); })
       .catch(()=>{});
   }
+  // English visitors get the _en fields when the gym has filled them in, else the Swedish text.
+  function offerTitle(){ return (lang()==='en'&&activeOffer.bannerText_en)||activeOffer.bannerText; }
+  function offerDetail(){ return (lang()==='en'&&activeOffer.detailText_en)||activeOffer.detailText||offerTitle(); }
+  // Re-render the banner when the visitor switches language.
+  new MutationObserver(()=>{ if(activeOffer)renderOfferBanner(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   function mergeTranslationOverrides(map){
     if(typeof translations==='undefined')return;
     let changed=false;
@@ -189,7 +197,7 @@ try{(function(){
       el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openOfferModal(); } });
       window.addEventListener('resize',syncOfferBannerHeight);
     }
-    el.innerHTML='<span class="offer-banner-icon">\u2728</span><span class="offer-banner-text">'+esc(activeOffer.bannerText)+'</span><span class="offer-banner-arrow">Läs mer &rarr;</span>';
+    el.innerHTML='<span class="offer-banner-icon">\u2728</span><span class="offer-banner-text">'+esc(offerTitle())+'</span><span class="offer-banner-arrow">'+(lang()==='en'?'Read more':'Läs mer')+' &rarr;</span>';
     syncOfferBannerHeight();
     window.addEventListener('load',syncOfferBannerHeight);
   }
@@ -198,22 +206,63 @@ try{(function(){
   function openOfferModal(){
     if(!activeOffer)return;
     closeOfferModal();
-    const detail=activeOffer.detailText||activeOffer.bannerText;
+    const detail=offerDetail();
     const overlay=document.createElement('div');
     overlay.id='offerModalOverlay';
     overlay.className='offer-modal-overlay';
     const offerImg=safeUrl(activeOffer.imageUrl);
     const imgHtml=offerImg?'<img class="offer-modal-image" src="'+esc(offerImg)+'" alt="'+esc(activeOffer.imageAlt||'')+'">':'';
     overlay.innerHTML='<div class="offer-modal" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle">'+
-      '<button class="offer-modal-close" aria-label="Stäng">&times;</button>'+
+      '<button class="offer-modal-close" aria-label="'+(lang()==='en'?'Close':'Stäng')+'">&times;</button>'+
       imgHtml+
-      '<div class="offer-modal-body"><h3 id="offerModalTitle">'+esc(activeOffer.bannerText)+'</h3><p>'+esc(detail)+'</p>'+
-      '<a href="sms:0709427280" class="offer-modal-cta">SMS:A OSS</a></div></div>';
+      '<div class="offer-modal-body"><h3 id="offerModalTitle">'+esc(offerTitle())+'</h3><p>'+esc(detail)+'</p>'+
+      offerCtaHtml()+'</div></div>';
     document.body.appendChild(overlay);
     requestAnimationFrame(()=>overlay.classList.add('open'));
+    overlay.querySelectorAll('[data-offer-form]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openOfferForm();}));
     overlay.addEventListener('click',e=>{ if(e.target===overlay)closeOfferModal(); });
     overlay.querySelector('.offer-modal-close').addEventListener('click',closeOfferModal);
     document.addEventListener('keydown',offerModalEscHandler);
+  }
+  // Campaign CTA. On phones: a prefilled SMS, so the visitor only has to press send.
+  // On computers (where sms: links usually do nothing): the trial form, tagged with the
+  // campaign so the gym can see which offer the lead came from. Both show the other route too.
+  const OFFER_SMS_NUMBER='+46709427280';
+  function offerSmsHref(){
+    const body=lang()==='en'
+      ? 'Hi! I would like to book a free trial class. I saw this offer on your website: '+offerTitle()+'\nMy name is: '
+      : 'Hej! Jag vill boka en gratis provträning. Jag såg erbjudandet på hemsidan: '+offerTitle()+'\nMitt namn är: ';
+    return 'sms:'+OFFER_SMS_NUMBER+'?&body='+encodeURIComponent(body);
+  }
+  function isTouchPhone(){
+    return window.matchMedia&&window.matchMedia('(pointer:coarse)').matches&&window.innerWidth<1024;
+  }
+  function offerCtaHtml(){
+    const en=lang()==='en';
+    const hasForm=!!document.getElementById('booking-form');
+    if(isTouchPhone()||!hasForm){
+      return '<a href="'+esc(offerSmsHref())+'" class="offer-modal-cta">'+(en?'TEXT US, MESSAGE IS READY':'SMS:A OSS, TEXTEN ÄR KLAR')+'</a>'+
+        '<p class="offer-modal-alt">'+(en?'We have written the message for you, just add your name and press send.':'Vi har skrivit meddelandet åt dig, fyll i ditt namn och tryck skicka.')+
+        (hasForm?(en?' Prefer email? <a href="#" data-offer-form>Book via form</a>':' Hellre mejl? <a href="#" data-offer-form>Boka via formulär</a>'):'')+'</p>';
+    }
+    return '<a href="#" class="offer-modal-cta" data-offer-form>'+(en?'BOOK A FREE TRIAL CLASS':'BOKA GRATIS PROVTRÄNING')+'</a>'+
+      '<p class="offer-modal-alt">'+(en?'Takes 30 seconds, we reply within 24 hours. Prefer SMS? Text ':'Tar 30 sekunder, vi återkommer inom 24 timmar. Hellre SMS? Skicka till ')+'<a href="'+esc(offerSmsHref())+'">070 942 72 80</a></p>';
+  }
+  function openOfferForm(){
+    const text=(activeOffer.bannerText||'')+' '+(activeOffer.detailText||'');
+    const trigger=document.createElement('span');
+    if(/morgon|lunch/i.test(text))trigger.dataset.pass='modal_opt9';
+    closeOfferModal();
+    openModal(trigger);
+    const sub=modal.querySelector('.modal-sub');
+    if(sub)sub.textContent=lang()==='en'
+      ? 'Free trial class for the offer: '+offerTitle()+'. We will get back to you within 24 hours.'
+      : 'Gratis provträning för erbjudandet: '+offerTitle()+'. Vi återkommer inom 24 timmar.';
+    const form=document.getElementById('booking-form');
+    if(!form)return;
+    const tag=document.createElement('input');
+    tag.type='hidden';tag.name='kampanj';tag.id='modal-kampanj';tag.value=activeOffer.bannerText||'';
+    form.appendChild(tag);
   }
   function offerModalEscHandler(e){ if(e.key==='Escape')closeOfferModal(); }
   function closeOfferModal(){
@@ -428,8 +477,8 @@ try{(function(){
 
     if(key==='offers'){
       if(activeOffer&&activeOffer.bannerText){
-        const detail=activeOffer.detailText||activeOffer.bannerText;
-        body.insertAdjacentHTML('beforeend','<div class="gymbot-screen-title">'+esc(activeOffer.bannerText)+'</div><p class="gymbot-screen-text">'+esc(detail)+'</p><div class="gymbot-screen-actions"><a href="sms:0709427280" class="gymbot-cta">'+t.offers_cta+'</a></div>');
+        const detail=offerDetail();
+        body.insertAdjacentHTML('beforeend','<div class="gymbot-screen-title">'+esc(offerTitle())+'</div><p class="gymbot-screen-text">'+esc(detail)+'</p><div class="gymbot-screen-actions"><a href="sms:0709427280" class="gymbot-cta">'+t.offers_cta+'</a></div>');
         body.querySelector('.gymbot-cta').addEventListener('click',closePanel);
       } else {
         const listHtml=t.offers_list.map(line=>'<li>'+line+'</li>').join('');
