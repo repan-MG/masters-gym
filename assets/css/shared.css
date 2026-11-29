@@ -1349,3 +1349,10 @@ button{cursor:pointer;font-family:var(--sans)}
 
 /* Hover colour for contact/social links (replaces old inline onmouseover handlers) */
 .hover-teal:hover,.hover-teal:focus-visible{color:var(--teal)!important}
+/* Keep the page exactly as wide as the screen. iPhone Safari ignores body{overflow-x:hidden}
+   for sideways panning, so anything poking out (slide-in reveals, the membership card switcher,
+   decorative glows) let the whole page drag sideways and show white edges. clip cuts the overflow
+   per section without creating a scroll box, so sticky, fixed and the swipe rows keep working.
+   Never put overflow on html itself: that breaks position:fixed in Safari. */
+@supports (overflow:clip){section,footer{overflow-x:clip}}
+.mobile-menu{overflow-x:hidden}
