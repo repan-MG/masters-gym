@@ -888,7 +888,47 @@ function splitPassLevel(str){
   }
   return{name:str.trim(),level:''};
 }
+// Typo tolerance + category from class name. Mirrors fold()/normalize_day()/
+// normalize_time()/derive_categories() in scripts/generate_ics.py.
+function foldText(t){
+  return String(t||'').replace(/\s+/g,' ').trim().toLowerCase()
+    .replace(/[åä]/g,'a').replace(/ö/g,'o').replace(/é/g,'e');
+}
+const DAY_BY_PREFIX={man:'Måndag',tis:'Tisdag',ons:'Onsdag',tor:'Torsdag',fre:'Fredag',lor:'Lördag',son:'Söndag'};
+function normalizeDay(v){return DAY_BY_PREFIX[foldText(v).slice(0,3)]||String(v||'').trim();}
+function normalizeTime(v){
+  const t=String(v||'').trim().replace(/[.,]/g,':');
+  const m=t.match(/^(\d{1,2}):(\d{1,2})$/);
+  return m?m[1].padStart(2,'0')+':'+m[2].padStart(2,'0'):t;
+}
+const CAT_COLUMN_NAMES=['nybörjare','fortsättning','barn & junior','alla nivåer','öppna pass'];
+function derivedCats(name){
+  const n=foldText(name);
+  if(n.includes('barn')||n.includes('junior'))return ['Barn & Junior'];
+  const c=new Set();
+  if(n.includes('nyborjar'))c.add('Nybörjare');
+  if(n.includes('fortsattning')||n.includes('teknik'))c.add('Fortsättning');
+  if(n.includes('sparring')){
+    if(n.includes('latt'))c.add('Alla nivåer');else{c.add('Nybörjare');c.add('Fortsättning');}
+  }
+  if(['lunch','fys','morgon','box','mitts','cirkel','alla'].some(k=>n.includes(k)))c.add('Alla nivåer');
+  return [...c];
+}
+function withDerivedCats(r){
+  // Older sheets ticked categories by hand; if those columns exist they win.
+  const hasCols=Object.keys(r).some(k=>CAT_COLUMN_NAMES.includes(k.replace(/\s+/g,' ').trim().toLowerCase()));
+  if(hasCols)return r;
+  const cats=derivedCats(r.Pass);
+  const out=Object.assign({},r);
+  ['Nybörjare','Fortsättning','Barn & Junior','Alla nivåer'].forEach(k=>{out[k]=cats.includes(k)?'TRUE':'FALSE';});
+  return out;
+}
 function normalizeScheduleRow(r){
+  if(r.Start!==undefined||r.Slut!==undefined){
+    r=withDerivedCats(Object.assign({},r,{
+      Dag:normalizeDay(r.Dag),Start:normalizeTime(r.Start),Slut:normalizeTime(r.Slut)
+    }));
+  }
   // New sheet has separate Start/Slut/Pass/Niva columns plus Aktiv.
   // Old sheet had Tid=start, Pass=end, Niva="Name - Level" combined.
   // Map the new shape onto the old field names so every renderer below

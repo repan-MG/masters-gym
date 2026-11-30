@@ -5,7 +5,8 @@ Google Sheets schedule (the same published CSV the live website reads).
 
 The Google Sheet remains the single source of truth. This script:
   1. Fetches the published schedule CSV.
-  2. Reads categories from the sheet's own TRUE/FALSE columns.
+  2. Works out each class's categories from its name (or, on older sheets,
+     from TRUE/FALSE category columns if they exist).
   3. Writes one .ics file per category into /feeds/, using RRULE so each
      class recurs weekly rather than listing every future date.
 
@@ -72,6 +73,57 @@ SWEDISH_DAY_TO_PYTHON_WEEKDAY = {
 }
 
 
+def fold(text):
+    """Lowercase and drop Swedish accents, so 'Mandag', 'MÅNDAG' and
+    'Nyborjarpass' match the same thing. Staff type by hand; typos in
+    casing or å/ä/ö must never break the schedule."""
+    t = ' '.join(str(text).split()).casefold()
+    for a, b in (('å', 'a'), ('ä', 'a'), ('ö', 'o'), ('é', 'e')):
+        t = t.replace(a, b)
+    return t
+
+
+DAY_PREFIXES = {'man': 'måndag', 'tis': 'tisdag', 'ons': 'onsdag', 'tor': 'torsdag',
+                'fre': 'fredag', 'lor': 'lördag', 'son': 'söndag'}
+
+
+def normalize_day(value):
+    """'Måndag', 'måndag ', 'Mandag', 'mån' all become 'måndag'."""
+    return DAY_PREFIXES.get(fold(value)[:3], '')
+
+
+def normalize_time(value):
+    """'18.10', '18,10', '7:00' all become 'HH:MM'. Unreadable stays as typed."""
+    v = str(value).strip().replace('.', ':').replace(',', ':')
+    parts = v.split(':')
+    if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+        return f'{int(parts[0]):02d}:{int(parts[1]):02d}'
+    return v
+
+
+# Category is worked out from the class name, so the sheet needs no
+# TRUE/FALSE columns. Matching is on word fragments of the folded name, so
+# small typos ('Nybörjarpas', 'lunch pass') still land right. Mirrors
+# derivedCats() in assets/js/shared.js; change both together.
+def derive_categories(name):
+    n = fold(name)
+    cats = set()
+    if 'barn' in n or 'junior' in n:
+        return {'barn & junior'}
+    if 'nyborjar' in n:
+        cats.add('nybörjare')
+    if 'fortsattning' in n or 'teknik' in n:
+        cats.add('fortsättning')
+    if 'sparring' in n:
+        if 'latt' in n:
+            cats.add('alla nivåer')
+        else:
+            cats.update({'nybörjare', 'fortsättning'})
+    if any(k in n for k in ('lunch', 'fys', 'morgon', 'box', 'mitts', 'cirkel', 'alla')):
+        cats.add('alla nivåer')
+    return cats
+
+
 def is_true(value):
     """Google Sheets checkboxes export as TRUE/FALSE. Be liberal about it."""
     return str(value).strip().lower() in ('true', 'sant', 'ja', 'x', '1', 'yes')
@@ -113,13 +165,16 @@ def parse_csv(raw):
     horizon_end = today + timedelta(days=HORIZON_DAYS)
     rows, skipped, inactive, cancelled, uncategorised = [], 0, 0, 0, []
     out_of_range = 0
+    # Older sheets ticked categories by hand; if those columns are there,
+    # they win. Without them, the category comes from the class name.
+    has_category_columns = any(norm(c) in idx for c in CATEGORY_COLUMNS)
     for cols in all_rows[1:]:
         if len(cols) < len(header):
             cols = cols + [''] * (len(header) - len(cols))
         get = lambda name: cols[idx[norm(name)]].strip() if norm(name) in idx else ''
 
-        day = get(COL_DAY).lower()
-        start, end = get(COL_START), get(COL_END)
+        day = normalize_day(get(COL_DAY))
+        start, end = normalize_time(get(COL_START)), normalize_time(get(COL_END))
         name = get(COL_NAME)
         if not day or not start or not name:
             skipped += 1
@@ -141,7 +196,11 @@ def parse_csv(raw):
             out_of_range += 1
             continue
 
-        cats = {norm(c): is_true(get(c)) for c in CATEGORY_COLUMNS if norm(c) in idx}
+        if has_category_columns:
+            cats = {norm(c): is_true(get(c)) for c in CATEGORY_COLUMNS if norm(c) in idx}
+        else:
+            derived = derive_categories(name)
+            cats = {norm(c): norm(c) in derived for c in CATEGORY_COLUMNS}
         if not any(cats.values()):
             uncategorised.append(f'{day} {start} {name}')
 
