@@ -19,6 +19,13 @@
   a{display:inline-block;padding:14px 32px;border:1px solid var(--teal);color:var(--teal);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}
   a:hover,a:focus-visible{background:var(--teal);color:#0A0A08}
 </style>
+<script>
+// Old Squarespace addresses (mastersgym.se before the new site): send news posts and blog posts
+// to the news page instead of a dead end. The main pages have their own redirect folders.
+(function(){var p=location.pathname.replace(/\/+$/,'');
+var m=p.match(/^(.*?)\/(nyheter|nyhetertt|blog-1)\/.+/);
+if(m)location.replace(m[1]+'/nyheter.html');})();
+</script>
 </head>
 <body>
   <div>
