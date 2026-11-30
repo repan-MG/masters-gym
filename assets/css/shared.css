@@ -1436,3 +1436,11 @@ button{cursor:pointer;font-family:var(--sans)}
   .pass-card{box-shadow:0 20px 40px -24px rgba(21,20,15,.5)}
   .pass-card::after{width:140px;right:10px;bottom:10px;opacity:.06;filter:none}
 }
+
+/* Marquee bands on mobile: chunkier display type and more height, so they read as a bold band, not fine print. */
+@media(max-width:767px){
+  .marquee-black-test{padding:18px 0}
+  .marquee-black-test .marquee-item{font-family:var(--display);font-style:italic;font-weight:900;font-size:24px;letter-spacing:.06em;line-height:1;padding:0 18px}
+  .marquee-black-test .marquee-sep{font-size:16px;line-height:1;align-self:center}
+  .marquee-black-test .marquee-track{animation-duration:40s;align-items:center}
+}
