@@ -847,7 +847,9 @@ function withFormKey(fd){fd.append('access_key',WEB3FORMS_KEY);fd.append('from_n
 // Empty until the Apps Script is deployed — see /scripts/apps-script-alerts.gs for the
 // code to paste in, and ALERTS_SETUP.md for deployment steps. Once deployed, paste the
 // "Web app URL" Google gives you here.
-const ALERTS_ENDPOINT='https://script.google.com/macros/s/AKfycbz3kkraPbQGwZfMaECPcX8xKB1iEI9budozd7rpleF19jSpYvCYF2VTEJXsj5wYn5E3/exec';
+// Email alerts were removed (2026-11-30): the Apps Script behind them kept failing and mailing
+// error reports. Calendar subscriptions (.ics via the GitHub Action) cover the same need.
+const ALERTS_ENDPOINT='';
 // News now runs on Sanity instead of the old news CSV — fill these in after creating the Sanity project (see setup notes).
 const SANITY_PROJECT_ID='9hvgh1q1';
 const SANITY_DATASET='production';
