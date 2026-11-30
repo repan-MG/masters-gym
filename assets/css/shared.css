@@ -1434,5 +1434,5 @@ button{cursor:pointer;font-family:var(--sans)}
 .pass-card::after{content:'';position:absolute;right:clamp(18px,2.6vw,34px);bottom:clamp(18px,2.6vw,34px);width:clamp(70px,9vw,120px);aspect-ratio:1024/911;background:url('../../MastersGymLogo.png') center/contain no-repeat;opacity:.55;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45));pointer-events:none;z-index:0}
 @media(max-width:767px){
   .pass-card{box-shadow:0 20px 40px -24px rgba(21,20,15,.5)}
-  .pass-card::after{width:64px;right:16px;bottom:18px;opacity:.14;filter:none}
+  .pass-card::after{width:140px;right:10px;bottom:10px;opacity:.06;filter:none}
 }
