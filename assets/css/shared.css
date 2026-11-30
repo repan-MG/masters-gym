@@ -1419,3 +1419,20 @@ button{cursor:pointer;font-family:var(--sans)}
   .classes-intro{margin:-24px auto 20px;font-size:15px}
   .pass-stack{margin-top:12px}
 }
+
+/* ── VÅRA PASS: light section, same warm bone as Medlemskap and Recensioner ──
+   Colour-only overrides; the sticky card stack itself is unchanged.
+   Teal drops to --teal-dark for text (plain teal fails contrast on light). */
+.classes{background:radial-gradient(circle 320px at 50% 140px,rgba(116,194,188,0.14),transparent 70%),radial-gradient(ellipse 120% 70% at 50% 100%,rgba(116,194,188,0.10),transparent 70%),var(--bg-light);border-top:none}
+.classes .section-label{color:var(--teal-dark)}
+.classes .section-title{color:var(--ink)}
+.classes .classes-intro{color:var(--ink-muted)}
+.classes .finder3d-all-link--quiet{color:var(--ink-muted)}
+.classes .finder3d-all-link--quiet:hover{color:var(--teal-dark)}
+.pass-card{box-shadow:0 30px 60px -30px rgba(21,20,15,.45)}
+/* MG logo in the bottom-right corner, the same detail as the membership cards. */
+.pass-card::after{content:'';position:absolute;right:clamp(18px,2.6vw,34px);bottom:clamp(18px,2.6vw,34px);width:clamp(70px,9vw,120px);aspect-ratio:1024/911;background:url('../../MastersGymLogo.png') center/contain no-repeat;opacity:.55;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45));pointer-events:none;z-index:0}
+@media(max-width:767px){
+  .pass-card{box-shadow:0 20px 40px -24px rgba(21,20,15,.5)}
+  .pass-card::after{width:64px;right:16px;bottom:18px;opacity:.14;filter:none}
+}
