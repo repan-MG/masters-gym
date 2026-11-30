@@ -1438,3 +1438,8 @@ button{cursor:pointer;font-family:var(--sans)}
   .marquee-black-test .marquee-sep{font-size:16px;line-height:1;align-self:center}
   .marquee-black-test .marquee-track{animation-duration:40s;align-items:center}
 }
+
+/* ── SCHEMA: same teal glows as Våra pass, so the schedule (homepage teaser and schema.html) isn't one flat dark block ── */
+.schedule,.schedule-teaser{background:radial-gradient(circle 360px at 50% 150px,rgba(116,194,188,.22),transparent 70%),radial-gradient(circle 420px at 8% 22%,rgba(116,194,188,.16),transparent 70%),radial-gradient(circle 460px at 94% 40%,rgba(116,194,188,.15),transparent 70%),radial-gradient(circle 420px at 6% 60%,rgba(116,194,188,.14),transparent 70%),radial-gradient(circle 460px at 92% 80%,rgba(116,194,188,.15),transparent 70%),radial-gradient(ellipse 120% 40% at 50% 100%,rgba(116,194,188,.16),transparent 70%),var(--bg);border-top:1px solid rgba(116,194,188,.18)}
+/* The homepage teaser is short, so it gets fewer glows; the full set would merge into one green haze there. */
+.schedule-teaser{background:radial-gradient(circle 360px at 50% 0%,rgba(116,194,188,.18),transparent 70%),radial-gradient(circle 380px at 6% 70%,rgba(116,194,188,.13),transparent 70%),radial-gradient(circle 380px at 94% 40%,rgba(116,194,188,.13),transparent 70%),var(--bg)}
