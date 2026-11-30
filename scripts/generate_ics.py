@@ -22,10 +22,10 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSx5DO8VUAhMLv96t_zPgSghNPBuK683Hchwlc1MYh_XlmkNOCcphDAcNde1g42-Q/pub?gid=1060172934&single=true&output=csv'
-CSV_TEMP_PERIODS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSx5DO8VUAhMLv96t_zPgSghNPBuK683Hchwlc1MYh_XlmkNOCcphDAcNde1g42-Q/pub?gid=1900013866&single=true&output=csv'
-CSV_TEMP_CLASSES = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSx5DO8VUAhMLv96t_zPgSghNPBuK683Hchwlc1MYh_XlmkNOCcphDAcNde1g42-Q/pub?gid=262188045&single=true&output=csv'
-CSV_EXCEPTIONS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSx5DO8VUAhMLv96t_zPgSghNPBuK683Hchwlc1MYh_XlmkNOCcphDAcNde1g42-Q/pub?gid=826852807&single=true&output=csv'
+CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRumzwk97C9MbkhcbtoBaqmiDTuZQL8eN99Mlg6C7-IOFTsC8suKPbdHy-drCytzeWXiFbGwqFHQ2Uc/pub?gid=1060172934&single=true&output=csv'
+CSV_TEMP_PERIODS = ''  # retired: use Gäller från/till in Schema
+CSV_TEMP_CLASSES = ''  # retired: use Gäller från/till in Schema
+CSV_EXCEPTIONS = ''  # retired: use Gäller från/till in Schema
 OUTPUT_DIR = 'feeds'
 DEFAULT_DURATION_MINUTES = 60
 TIMEZONE = 'Europe/Stockholm'
@@ -235,6 +235,8 @@ def fetch_raw_csv(url):
     used for the three new tabs, which have a different shape than the
     normal schedule. Any failure here degrades gracefully (empty result)
     rather than breaking the normal schedule feeds."""
+    if not url:
+        return ''
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=20) as resp:

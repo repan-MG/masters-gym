@@ -834,10 +834,11 @@ function parseCSV(text){
   }return rows;
 }
 
-const CSV_SCHEMA='https://docs.google.com/spreadsheets/d/e/2PACX-1vSx5DO8VUAhMLv96t_zPgSghNPBuK683Hchwlc1MYh_XlmkNOCcphDAcNde1g42-Q/pub?gid=1060172934&single=true&output=csv';
-const CSV_TEMP_PERIODS='https://docs.google.com/spreadsheets/d/e/2PACX-1vSx5DO8VUAhMLv96t_zPgSghNPBuK683Hchwlc1MYh_XlmkNOCcphDAcNde1g42-Q/pub?gid=1900013866&single=true&output=csv';
-const CSV_TEMP_CLASSES='https://docs.google.com/spreadsheets/d/e/2PACX-1vSx5DO8VUAhMLv96t_zPgSghNPBuK683Hchwlc1MYh_XlmkNOCcphDAcNde1g42-Q/pub?gid=262188045&single=true&output=csv';
-const CSV_EXCEPTIONS='https://docs.google.com/spreadsheets/d/e/2PACX-1vSx5DO8VUAhMLv96t_zPgSghNPBuK683Hchwlc1MYh_XlmkNOCcphDAcNde1g42-Q/pub?gid=826852807&single=true&output=csv';
+// Google Sheet "masters-gym-schema-mall" (native Sheet, shared with the gym), tab Schema.
+const CSV_SCHEMA='https://docs.google.com/spreadsheets/d/e/2PACX-1vRumzwk97C9MbkhcbtoBaqmiDTuZQL8eN99Mlg6C7-IOFTsC8suKPbdHy-drCytzeWXiFbGwqFHQ2Uc/pub?gid=1060172934&single=true&output=csv';
+const CSV_TEMP_PERIODS='';
+const CSV_TEMP_CLASSES='';
+const CSV_EXCEPTIONS='';
 // Contact forms go through Web3Forms (switched from Formspree, which blocked the form).
 // The access key is public by design; Web3Forms ties it to the gym's inbox.
 const WEB3FORMS_KEY='50580d49-b7c3-4930-944d-f8d667a7a1da';
@@ -1138,6 +1139,7 @@ function findActivePeriod(periods){
   });
 }
 async function fetchCSVSafe(url){
+  if(!url)return [];  // optional tabs retired; date columns in Schema replace them
   // Any of the three new tabs may be unpublished, empty, or briefly
   // unreachable — none of that should ever break the normal schedule.
   try{
