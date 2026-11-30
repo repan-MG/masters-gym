@@ -910,7 +910,34 @@ function isChecked(v){
   if(v===undefined||v===null)return false;
   return ['true','sant','ja','x','1','yes'].includes(String(v).trim().toLowerCase());
 }
+// Optional "Gäller från" / "Gäller till" columns let the gym enter next
+// term's schedule in advance: a row only shows between those dates. Blank
+// cells mean "no limit", so rows without dates behave exactly as before.
+// Mirrors row_in_date_range() in scripts/generate_ics.py; change both together.
+function rowField(r,names){
+  const want=names.map(n=>n.toLowerCase());
+  for(const k in r){if(want.includes(k.replace(/\s+/g,' ').trim().toLowerCase()))return r[k];}
+  return '';
+}
+function sheetDateISO(v){
+  v=String(v||'').trim();if(!v)return '';
+  let m=v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+  if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);
+  if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  return '';
+}
+function inDateRange(r){
+  const t=new Date();
+  const today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  const from=sheetDateISO(rowField(r,['Gäller från','Från']));
+  const to=sheetDateISO(rowField(r,['Gäller till','Till']));
+  if(from&&today<from)return false;
+  if(to&&today>to)return false;
+  return true;
+}
 function isActiveRow(r){
+  if(!inDateRange(r))return false;
   if(r.Aktiv===undefined)return true;   // no Aktiv column at all = everything active
   return isChecked(r.Aktiv);
 }

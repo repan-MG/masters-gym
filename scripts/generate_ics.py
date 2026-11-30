@@ -41,6 +41,10 @@ HORIZON_DAYS = 183
 COL_DAY, COL_START, COL_END = 'Dag', 'Start', 'Slut'
 COL_NAME, COL_LEVEL, COL_ACTIVE = 'Pass', 'Nivå', 'Aktiv'
 COL_STATUS = 'Status'
+# Optional date limits per row, so next term's schedule can be entered in
+# advance. Blank = no limit. Mirrors inDateRange() in assets/js/shared.js.
+COLS_FROM = ['Gäller från', 'Från']
+COLS_TO = ['Gäller till', 'Till']
 
 # --- Category config --------------------------------------------------------
 # Each category maps to one TRUE/FALSE column in the sheet. 'column': None
@@ -99,7 +103,16 @@ def parse_csv(raw):
         raise ValueError(f'Sheet is missing required column(s): {", ".join(missing)}. '
                          f'Found headers: {header}')
 
+    def get_any(cols, names):
+        for n in names:
+            if norm(n) in idx:
+                return cols[idx[norm(n)]].strip()
+        return ''
+
+    today = datetime.now().date()
+    horizon_end = today + timedelta(days=HORIZON_DAYS)
     rows, skipped, inactive, cancelled, uncategorised = [], 0, 0, 0, []
+    out_of_range = 0
     for cols in all_rows[1:]:
         if len(cols) < len(header):
             cols = cols + [''] * (len(header) - len(cols))
@@ -118,6 +131,16 @@ def parse_csv(raw):
             cancelled += 1
             continue
 
+        raw_from, raw_to = get_any(cols, COLS_FROM), get_any(cols, COLS_TO)
+        valid_from, valid_to = parse_sheet_date(raw_from), parse_sheet_date(raw_to)
+        for label, raw, parsed in (('Gäller från', raw_from, valid_from), ('Gäller till', raw_to, valid_to)):
+            if raw and not parsed:
+                print(f'WARNING: {day} {start} {name}: could not read {label} "{raw}", ignoring it',
+                      file=sys.stderr)
+        if (valid_to and valid_to < today) or (valid_from and valid_from > horizon_end):
+            out_of_range += 1
+            continue
+
         cats = {norm(c): is_true(get(c)) for c in CATEGORY_COLUMNS if norm(c) in idx}
         if not any(cats.values()):
             uncategorised.append(f'{day} {start} {name}')
@@ -128,9 +151,11 @@ def parse_csv(raw):
             'name': name,
             'level': get(COL_LEVEL),
             'categories': cats,
+            'valid_from': valid_from,
+            'valid_to': valid_to,
         })
 
-    print(f'--- parsed: kept={len(rows)} skipped_incomplete={skipped} inactive={inactive} cancelled={cancelled} ---',
+    print(f'--- parsed: kept={len(rows)} skipped_incomplete={skipped} inactive={inactive} cancelled={cancelled} out_of_date_range={out_of_range} ---',
           file=sys.stderr)
     if uncategorised:
         print(f'--- WARNING: {len(uncategorised)} class(es) have no category ticked and will '
@@ -158,6 +183,20 @@ def fetch_raw_csv(url):
     except Exception as e:
         print(f'WARNING: could not fetch {url}: {e}', file=sys.stderr)
         return ''
+
+
+def parse_sheet_date(value):
+    """Like parse_date, but also accepts the formats Google Sheets may export
+    a date cell in (2027-01-07, 2027/1/7, 7/1/2027). None if blank/unreadable."""
+    value = (value or '').strip()
+    if not value:
+        return None
+    for fmt in ('%Y-%m-%d', '%Y/%m/%d', '%Y.%m.%d', '%d/%m/%Y', '%d.%m.%Y', '%d-%m-%Y'):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            pass
+    return None
 
 
 def parse_date(value):
@@ -355,16 +394,28 @@ def build_vevent(category_id, row, periods=(), exceptions_by_date=None):
     if hm is None:
         return None
     h, m = hm
-    anchor = next_date_for_weekday(SWEDISH_DAY_TO_PYTHON_WEEKDAY[day])
+    weekday = SWEDISH_DAY_TO_PYTHON_WEEKDAY[day]
+    anchor = next_date_for_weekday(weekday)
+    valid_from, valid_to = row.get('valid_from'), row.get('valid_to')
+    if valid_from and valid_from > anchor:
+        anchor = valid_from + timedelta(days=(weekday - valid_from.weekday()) % 7)
+    last = anchor + timedelta(days=HORIZON_DAYS)
+    if valid_to and valid_to < last:
+        last = valid_to
+    if last < anchor:
+        return None  # the date range holds no occurrence of this weekday
     dtstart = datetime(anchor.year, anchor.month, anchor.day, h, m)
     dtend = dtstart + timedelta(minutes=duration_min)
     # UNTIL must be UTC per RFC 5545; end of day is plenty precise here.
-    until = (dtstart + timedelta(days=HORIZON_DAYS)).strftime('%Y%m%dT235959Z')
+    until = last.strftime('%Y%m%dT235959Z')
+    # A dated row gets its own UID, so next term's copy of a class can sit in
+    # the same feed as this term's without the two overwriting each other.
+    uid_time = row['time'] + (f'|from {valid_from.isoformat()}' if valid_from else '')
     summary = row['name'] + (f" ({row['level']})" if row['level'] else '')
 
     lines = [
         'BEGIN:VEVENT',
-        f'UID:{stable_uid(category_id, day, row["time"], row["name"])}',
+        f'UID:{stable_uid(category_id, day, uid_time, row["name"])}',
         f'DTSTART;TZID={TIMEZONE}:{dtstart.strftime("%Y%m%dT%H%M%S")}',
         f'DTEND;TZID={TIMEZONE}:{dtend.strftime("%Y%m%dT%H%M%S")}',
         f'RRULE:FREQ=WEEKLY;BYDAY={SWEDISH_DAY_TO_ICAL[day]};UNTIL={until}',
