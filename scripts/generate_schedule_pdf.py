@@ -291,16 +291,14 @@ def draw_day(c, x, y, day, scale):
         if day['closed']:
             c.setFillColor(MUTED)
             c.setFont(FONTS['regular'], 10.5)
-            c.drawCentredString(x + COL_W / 2, y - 31,
-                                simpleSplit(day['closed'], FONTS['regular'], 10.5, COL_W - 4)[0])
+            for i, line in enumerate(simpleSplit(day['closed'], FONTS['regular'], 10.5, COL_W - 10)[:3]):
+                c.drawCentredString(x + COL_W / 2, y - 31 - i * 12, line)
         return
     if day['closed'] is not None:
         # The normal schedule is closed but special classes run: say so.
         c.setFillColor(TEAL)
         c.setFont(FONTS['bold'], 10.5)
-        c.drawCentredString(x + COL_W / 2, y - 12,
-                            simpleSplit('Ändrat: ' + (day['closed'] or 'specialschema'),
-                                        FONTS['bold'], 10.5, COL_W - 4)[0].upper())
+        c.drawCentredString(x + COL_W / 2, y - 12, 'ÄNDRADE TIDER')
         y -= 20
     if not day['classes']:
         if day['closed'] is None:
