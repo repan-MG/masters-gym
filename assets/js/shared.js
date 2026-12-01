@@ -1383,7 +1383,7 @@ async function loadNews(){
           ${date?`<span class="news-date">${esc(date)}</span>`:''}
         </div>
         <h3 class="news-title">${esc(title)}</h3>
-        <p class="news-teaser">${esc(teaser)}</p>
+        <p class="news-card-teaser">${esc(teaser)}</p>
         ${body?`<button type="button" class="news-card-footer clickable" data-toggle-body="${footerId}">Läs mer →</button><p class="news-card-body" id="${footerId}">${esc(body)}</p>`:''}
         ${formHtml}
       </div>`;

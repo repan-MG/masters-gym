@@ -685,7 +685,7 @@ button{cursor:pointer;font-family:var(--sans)}
 .news-tag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:700}
 .news-date{font-size:10px;color:var(--muted2);letter-spacing:.08em}
 .news-title{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(28px,3vw,40px);letter-spacing:.04em;line-height:1;margin-bottom:16px;color:var(--text)}
-.news-teaser{font-size:13px;font-weight:300;color:var(--muted);line-height:1.75;flex:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.news-card-teaser{font-size:13px;font-weight:300;color:var(--muted);line-height:1.75;flex:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .news-card-footer{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 .news-card-footer.clickable{cursor:pointer;background:none;border:none;border-top:1px solid var(--line);width:100%;text-align:left;font-family:inherit}
 .news-card-footer.clickable:hover{color:var(--text)}
@@ -1552,3 +1552,8 @@ button{cursor:pointer;font-family:var(--sans)}
   .page-intro{padding-top:64px!important;padding-bottom:40px!important}
   .page-content-wrap{padding-bottom:0!important}
 }
+
+/* ── Instagram → FAQ: clear divide instead of two glows melting together ── */
+.social{background:radial-gradient(circle 320px at 50% 10%,rgba(116,194,188,0.14),transparent 70%),var(--bg)}
+.faq{border-top:1px solid rgba(116,194,188,.22)}
+.faq::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(420px,70%);height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:.7;pointer-events:none}
