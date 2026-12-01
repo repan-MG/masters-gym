@@ -1553,7 +1553,7 @@ button{cursor:pointer;font-family:var(--sans)}
   .page-content-wrap{padding-bottom:0!important}
 }
 
-/* ── Instagram → FAQ: clear divide instead of two glows melting together ── */
-.social{background:radial-gradient(circle 320px at 50% 10%,rgba(116,194,188,0.14),transparent 70%),var(--bg)}
-.faq{border-top:1px solid rgba(116,194,188,.22)}
-.faq::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(420px,70%);height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:.7;pointer-events:none}
+/* ── Instagram → FAQ: mirrored glows meeting at a hairline, same as Nyheter → Instagram.
+   Both glows sit the same distance from the seam so they read as one pair split by the line. ── */
+.social{background:radial-gradient(circle 320px at 50% 10%,rgba(116,194,188,0.14),transparent 70%),radial-gradient(circle 320px at 50% calc(100% - 90px),rgba(116,194,188,0.14),transparent 70%),var(--bg)}
+.faq{border-top:1px solid var(--line);background:radial-gradient(circle 320px at 50% 90px,rgba(116,194,188,0.14),transparent 70%),radial-gradient(circle 320px at 50% 90%,rgba(116,194,188,0.14),transparent 70%),var(--bg)}
