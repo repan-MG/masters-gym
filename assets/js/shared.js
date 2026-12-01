@@ -2601,57 +2601,107 @@ initMobileCarousel('membershipsSecondary','membershipsSecondaryDots','.membershi
   if(!track) return;
 
   // Slow automatic drift that the visitor can grab and swipe at any time.
-  // The wrap is a native horizontal scroller, so swiping gets real momentum;
-  // the drift steps aside while someone is touching, hovering or flicking,
-  // and resumes a moment after they let go.
+  // The strip moves with a GPU transform (translate3d) instead of scrollLeft:
+  // scrollLeft snaps to whole pixels on phones, which made the drift stutter,
+  // and every scroll step repainted the faded edges. Swipes get their own
+  // momentum: a flick carries on and slows down like a native scroller, then
+  // the drift eases back in. Vertical swipes still scroll the page
+  // (touch-action:pan-y), and the strip sleeps while it is off screen.
   function startNewsDrift(){
     var wrap = track.parentElement;
     var cards = track.children;
     var n = cards.length / 3;
     if (!wrap || !n) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var setW = 0, pos = 0, last = 0, lastUser = 0, touching = false, hovering = false;
-    var IDLE_MS = 2500, SECONDS_PER_SET = 38;
+    var SECONDS_PER_SET = 38, FRICTION_MS = 420, RESUME_AFTER_MS = 1400, EASE_IN_MS = 900;
+    var setW = 0, x = 0, v = 0, last = 0, lastUser = -1e9, hovering = false, focused = false;
+    var drag = null, moved = false, visible = false, rafId = 0;
 
+    wrap.classList.add('is-js');
     function measure(){ setW = cards[n].offsetLeft - cards[0].offsetLeft; }
-    function wrapPos(){
-      if (!setW) return;
-      if (wrap.scrollLeft < setW * 0.5) wrap.scrollLeft += setW;
-      else if (wrap.scrollLeft >= setW * 1.5) wrap.scrollLeft -= setW;
-      pos = wrap.scrollLeft;
-    }
-    function markUser(){ lastUser = Date.now(); }
-
-    measure();
-    wrap.scrollLeft = pos = setW;
-
-    wrap.addEventListener('touchstart', function(){ touching = true; markUser(); }, {passive:true});
-    wrap.addEventListener('touchend', function(){ touching = false; markUser(); }, {passive:true});
-    wrap.addEventListener('touchcancel', function(){ touching = false; markUser(); }, {passive:true});
-    wrap.addEventListener('wheel', markUser, {passive:true});
-    wrap.addEventListener('mouseenter', function(){ hovering = true; });
-    wrap.addEventListener('mouseleave', function(){ hovering = false; });
-    wrap.addEventListener('scroll', function(){
-      // any scroll we did not cause ourselves (e.g. momentum after a flick) counts as the user
-      if (Math.abs(wrap.scrollLeft - pos) > 2) markUser();
-      if (!touching) wrapPos();
-    }, {passive:true});
-    window.addEventListener('resize', function(){ measure(); wrapPos(); });
+    function norm(){ if (!setW) return; while (x < setW) x += setW; while (x >= setW * 2) x -= setW; }
+    function paint(){ track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)'; }
+    measure(); x = setW; paint();
 
     function tick(t){
-      var dt = last ? Math.min(t - last, 100) : 0;
-      last = t;
-      var idle = !touching && !hovering && Date.now() - lastUser > IDLE_MS;
-      if (!reduce && idle && setW){
-        pos += setW / SECONDS_PER_SET * dt / 1000;
-        if (pos >= setW * 1.5) pos -= setW;
-        wrap.scrollLeft = pos;
-      } else {
-        pos = wrap.scrollLeft;
+      rafId = 0;
+      var dt = last ? Math.min(t - last, 50) : 16; last = t;
+      if (!drag){
+        var drift = setW / (SECONDS_PER_SET * 1000);
+        var since = performance.now() - lastUser;
+        var target = (reduce || hovering || focused || since < RESUME_AFTER_MS) ? 0 : drift;
+        var tau = target ? EASE_IN_MS : FRICTION_MS;
+        v += (target - v) * (1 - Math.exp(-dt / tau));
+        if (Math.abs(v) < 0.0005 && !target) v = 0;
+        x += v * dt; norm(); paint();
       }
-      requestAnimationFrame(tick);
+      if (visible && !document.hidden) rafId = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    function wake(){ if (!rafId && visible && !document.hidden){ last = 0; rafId = requestAnimationFrame(tick); } }
+
+    // Swipe and drag, with velocity measured over the last ~100 ms.
+    var samples = [];
+    wrap.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, start: x, horiz: null };
+      moved = false; samples = [{ t: e.timeStamp, x: e.clientX }];
+      v = 0; lastUser = performance.now();
+    });
+    wrap.addEventListener('pointermove', function(e){
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (drag.horiz === null){
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        drag.horiz = Math.abs(dx) > Math.abs(dy);
+        if (!drag.horiz){ drag = null; return; }
+        moved = true;
+        try { wrap.setPointerCapture(e.pointerId); } catch(_){}
+        wrap.classList.add('is-dragging');
+      }
+      x = drag.start - dx; norm(); paint();
+      samples.push({ t: e.timeStamp, x: e.clientX });
+      while (samples.length > 2 && e.timeStamp - samples[0].t > 100) samples.shift();
+    });
+    function release(e){
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      if (drag.horiz && samples.length > 1 && e && e.type === 'pointerup'){
+        var a = samples[0], b = samples[samples.length - 1], dt = b.t - a.t;
+        if (dt > 0 && e.timeStamp - b.t < 60) v = Math.max(-4, Math.min(4, -(b.x - a.x) / dt));
+      }
+      drag = null; lastUser = performance.now();
+      wrap.classList.remove('is-dragging');
+      wake();
+    }
+    wrap.addEventListener('pointerup', release);
+    wrap.addEventListener('pointercancel', release);
+    // A drag must not also open the news page.
+    wrap.addEventListener('click', function(e){ if (moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    wrap.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    // Trackpads and horizontal mouse wheels still work.
+    wrap.addEventListener('wheel', function(e){
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      x += e.deltaX; norm(); paint(); v = 0; lastUser = performance.now(); wake();
+    }, { passive: false });
+
+    wrap.addEventListener('mouseenter', function(){ hovering = true; });
+    wrap.addEventListener('mouseleave', function(){ hovering = false; lastUser = performance.now() - RESUME_AFTER_MS + 300; });
+    wrap.addEventListener('focusin', function(){ focused = true; });
+    wrap.addEventListener('focusout', function(){ focused = false; });
+    window.addEventListener('resize', function(){ var r = setW ? (x - setW) / setW : 0; measure(); x = setW + r * setW; norm(); paint(); });
+    document.addEventListener('visibilitychange', wake);
+
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        visible = entries[0].isIntersecting;
+        if (visible){
+          // Load every card image before it drifts in, so nothing pops in mid-motion.
+          track.querySelectorAll('img[loading="lazy"]').forEach(function(img){ img.loading = 'eager'; });
+          wake();
+        }
+      }, { rootMargin: '300px 0px' }).observe(wrap);
+    } else { visible = true; wake(); }
   }
 
   var query = encodeURIComponent('*[_type == "newsPost" && publishedAt <= now()] | order(publishedAt desc)[0...10]{title, tag, publishedAt, mainImage}');
@@ -2669,8 +2719,8 @@ initMobileCarousel('membershipsSecondary','membershipsSecondaryDots','.membershi
       var imgRef = r.mainImage && r.mainImage.asset ? r.mainImage.asset._ref : null;
       var imgUrl = sanityImageUrl(imgRef, 500);
       var tag = (r.tag||'Nyhet').trim();
-      return '<a href="nyheter.html" class="news-teaser-card">'
-        + '<img src="'+esc(safeUrl(imgUrl)||'MastersGymLogo.png')+'" alt="'+esc(title)+'" loading="lazy">'
+      return '<a href="nyheter.html" class="news-teaser-card" draggable="false">'
+        + '<img src="'+esc(safeUrl(imgUrl)||'MastersGymLogo.png')+'" alt="'+esc(title)+'" loading="lazy" decoding="async" draggable="false">'
         + '<div class="news-teaser-card-info">'
         + '<span class="news-teaser-card-tag">'+esc(tag)+'</span>'
         + '<h4 class="news-teaser-card-title">'+esc(title)+'</h4>'

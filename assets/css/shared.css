@@ -1579,3 +1579,15 @@ button{cursor:pointer;font-family:var(--sans)}
   .coach3d-wrap{padding:36px 0}
   .coach3d-card.active{box-shadow:0 0 40px -8px rgba(116,194,188,.4),0 20px 50px -24px rgba(116,194,188,.4)}
 }
+
+/* ── News teaser strip: moved by a GPU transform in JS (see startNewsDrift), not by scrolling.
+   Its own layer keeps the drift smooth on phones; vertical swipes still scroll the page. ── */
+.news-teaser-track-wrap.is-js{overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.news-teaser-track-wrap.is-dragging{cursor:grabbing}
+.news-teaser-track-wrap.is-js .news-teaser-track{will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0)}
+.news-teaser-track-wrap.is-js img{-webkit-user-drag:none;pointer-events:none}
+/* Hover lift only where there is a real pointer; on phones it stuck after a tap. */
+@media(hover:none){
+  .news-teaser-card:hover{transform:none;border-color:var(--line)}
+  .news-teaser-card img{filter:none}
+}
