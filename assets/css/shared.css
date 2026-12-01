@@ -1512,3 +1512,12 @@ button{cursor:pointer;font-family:var(--sans)}
 
 /* Trial-booking intro: higher contrast on the dark modal, comfortable wrapping on small phones. */
 .modal-sub.modal-sub-trial{color:rgba(240,237,230,.88);font-size:14px;line-height:1.55;text-wrap:pretty;max-width:36ch}
+
+/* Trial-booking form: a clear chevron on every select in the form (the native select stays, so a tap
+   anywhere opens the phone's picker), with right padding kept clear for the longest option. */
+.modal-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2374C1BB' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px;padding-right:48px;cursor:pointer;text-overflow:ellipsis}
+.modal-form select::-ms-expand{display:none}
+/* Mobile: 16px field text, which also stops iOS from zooming in when a field is tapped. */
+@media(max-width:768px){
+  .modal-form input,.modal-form select{font-size:16px}
+}
