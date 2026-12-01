@@ -1685,3 +1685,16 @@ button{cursor:pointer;font-family:var(--sans)}
 .classes .classes-all-link::before{display:none}
 .classes .classes-all-link .finder3d-all-arrow{color:var(--teal)}
 @media(max-width:767px){.classes .classes-all-link{width:100%;justify-content:center}}
+
+/* ── "BÄSTA KLUBB" band: about 25% lower on phones, focal point on the fighter's face,
+   stronger title/year contrast. Desktop height unchanged. ── */
+.img-band-title{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.92) 55%,rgba(255,255,255,.7) 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
+.img-band-years{color:rgba(255,255,255,.86);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+@media(max-width:768px){
+  .img-band{height:58svh;min-height:420px;max-height:520px}
+  .img-band-bg{object-position:30% 36%}
+  .img-band::before{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,10,8,0) 14%),linear-gradient(0deg,rgba(10,10,8,.9) 0%,rgba(10,10,8,.45) 34%,rgba(10,10,8,0) 58%)}
+  .img-band-content{padding:0 24px 40px}
+  .img-band-label{margin-bottom:12px}
+  .img-band-years{margin-top:10px}
+}
