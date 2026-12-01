@@ -1509,3 +1509,6 @@ button{cursor:pointer;font-family:var(--sans)}
 .schedule-teaser .schedule-teaser-full-link{color:var(--text);font-weight:600}
 .schedule-teaser .schedule-teaser-full-link .finder3d-all-arrow{color:var(--teal)}
 .schedule-teaser .schedule-teaser-full-link:hover{color:var(--teal)}
+
+/* Trial-booking intro: higher contrast on the dark modal, comfortable wrapping on small phones. */
+.modal-sub.modal-sub-trial{color:rgba(240,237,230,.88);font-size:14px;line-height:1.55;text-wrap:pretty;max-width:36ch}

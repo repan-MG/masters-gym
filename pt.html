@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/shared.css?v=20261201link">
+<link rel="stylesheet" href="assets/css/shared.css?v=20261201modal">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
     <button class="modal-close" id="modal-close" aria-label="Stäng">&times;</button>
     <h3 id="modal-title-text" data-i18n="modal_title">BOKA PROVPASS</h3>
-    <p class="modal-sub" data-i18n="modal_sub">Prova ditt första pass för 200 kr. Vi återkommer inom 24 timmar.</p>
+    <p class="modal-sub modal-sub-trial" data-i18n="modal_sub">Första passet kostar 200 kr. Du får låna handskar. Vi svarar inom 24 timmar.</p>
     <p class="modal-schedule-hint"><a href="schema.html" data-close-modal><span data-i18n="modal_schedule_hint_q">Osäker på när du kan träna?</span> <span class="modal-schedule-hint-teal" data-i18n="modal_schedule_hint_link">Se schemat här →</span></a></p>
     <form class="modal-form" name="provpass" method="POST" id="booking-form">
       <input type="hidden" name="form-name" value="provpass"/>
@@ -50,7 +50,7 @@
         <option data-i18n="modal_opt7">Vet inte ännu</option>
       </select>
       <button type="submit" class="modal-submit" id="modal-submit" data-i18n="modal_submit">Skicka förfrågan →</button>
-      <p class="modal-note" data-i18n="modal_note">Ingen bindningstid. Ingen utrustning behövs.</p>
+      <p class="modal-note" data-i18n="modal_note">Ingen bindningstid.</p>
       <p class="modal-privacy"><span data-i18n="privacy_note">Vi använder dina uppgifter bara för att svara dig.</span> <a href="integritetspolicy.html" target="_blank" data-i18n="privacy_link">Integritetspolicy</a></p>
     </form>
   </div>
@@ -364,6 +364,6 @@
   </div>
 </div>
 
-<script src="assets/js/shared.js?v=20261201eyebrow"></script>
+<script src="assets/js/shared.js?v=20261201modal"></script>
 </body>
 </html>
