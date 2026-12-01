@@ -314,100 +314,48 @@
   </div>
 </section>
 
-<section class="memberships" id="memberships">
-  <div class="memberships-container">
-    <p class="section-label" data-i18n="memberships_label">Priser</p>
-    <h2 class="section-title reveal-h2" data-i18n="memberships_h2">VÄLJ MEDLEMSKAP SOM PASSAR DIG</h2>
-    <p class="memberships-sub" data-i18n="memberships_sub">Flera betalningsalternativ och medlemskap för alla nivåer — hitta det som passar dig bäst.</p>
+<section class="mship" id="memberships">
+  <div class="mship-bg" aria-hidden="true"></div>
+  <div class="mship-inner">
+    <div class="mship-head">
+      <p class="section-label" data-i18n="memberships_label">Priser</p>
+      <h2 class="mship-title reveal-h2" data-i18n="mship_h2">MEDLEMSKAP</h2>
+      <p class="mship-sub" data-i18n="mship_sub">Träna så mycket du vill med autogiro, eller välj klippkort eller årskort.</p>
+    </div>
 
-    <p class="memberships-tier-label" data-i18n="memberships_tier1">Mest populära medlemskap</p>
-    <div class="memberships-grid memberships-grid-featured reveal-stagger" id="membershipsFeatured">
-      <div class="membership-card featured">
-        <div class="membership-ribbon" data-i18n="mem2_ribbon">Bäst värde</div>
-        <svg class="membership-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 2l4 4-4 4M3 12a9 9 0 0115-6.7M7 22l-4-4 4-4M21 12a9 9 0 01-15 6.7"/></svg>
-        <h3 data-i18n="mem2_title">Autogiro 12 mån</h3>
-        <p class="price" data-i18n="mem2_price">649 kr / mån</p>
-        <ul class="membership-checklist">
-          <li data-i18n="mem2_check1">Obegränsat antal pass</li>
-          <li data-i18n="mem2_check2">12 månaders bindningstid</li>
-          <li data-i18n="mem2_check3">Passar de flesta medlemmar</li>
-          <li data-i18n="mem2_check4">Enkel och smidig betalning</li>
-        </ul>
-        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" class="btn" data-i18n="join_gymcontrol" style="text-decoration:none">Bli medlem →</a>
+    <div class="mship-card" id="mshipCard">
+      <div class="mship-tabs" role="tablist" aria-label="Medlemskap">
+        <button type="button" role="tab" id="mship-tab-649" aria-controls="mship-649" aria-selected="true" class="active" data-i18n="mship_tab12">12 mån</button>
+        <button type="button" role="tab" id="mship-tab-699" aria-controls="mship-699" aria-selected="false" tabindex="-1" data-i18n="mship_tab6">6 mån</button>
+        <button type="button" role="tab" id="mship-tab-599" aria-controls="mship-599" aria-selected="false" tabindex="-1" data-i18n="mem4_title">Junior</button>
+        <span class="mship-tabs-pill" aria-hidden="true"></span>
       </div>
-      <div class="membership-card">
-        <svg class="membership-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
-        <h3 data-i18n="mem3_title">Autogiro 6 mån</h3>
-        <p class="price" data-i18n="mem3_price">699 kr / mån</p>
-        <ul class="membership-checklist">
-          <li data-i18n="mem3_check1">Obegränsat antal pass</li>
-          <li data-i18n="mem3_check2">6 månaders bindningstid</li>
-          <li data-i18n="mem3_check3">Flexibelt alternativ</li>
-          <li data-i18n="mem3_check4">Enkel och smidig betalning</li>
-        </ul>
-        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" class="btn" data-i18n="join_gymcontrol" style="text-decoration:none">Bli medlem →</a>
+      <div class="mship-plan" role="tabpanel" id="mship-649" aria-labelledby="mship-tab-649">
+        <div class="mship-plan-top"><h3 data-i18n="mem2_title">Autogiro 12 mån</h3><span class="mship-ribbon" data-i18n="mem2_ribbon">Bäst värde</span></div>
+        <p class="mship-price"><span class="mship-num">649</span><span class="mship-unit" data-i18n="mship_unit">kr/mån</span></p>
+        <ul class="mship-list"><li data-i18n="mem2_check1">Obegränsat antal pass</li><li data-i18n="mem2_check2">12 månaders bindningstid</li><li data-i18n="mem2_check3">Passar de flesta medlemmar</li></ul>
+        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" rel="noopener" class="mship-btn"><span data-i18n="mship_join">Bli medlem</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="membership-card">
-        <svg class="membership-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c2.6.3 4.5 2.3 4.5 5.5"/></svg>
-        <h3 data-i18n="mem4_title">Junior 13–17 år</h3>
-        <p class="price" data-i18n="mem4_price">599 kr / mån</p>
-        <ul class="membership-checklist">
-          <li data-i18n="mem4_check1">För dig mellan 13–17 år</li>
-          <li data-i18n="mem4_check2">6 månaders bindningstid</li>
-          <li data-i18n="mem4_check3">Obegränsat antal pass</li>
-          <li data-i18n="mem4_check4">Rabatterat pris för ungdomar</li>
-        </ul>
-        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" class="btn" data-i18n="join_gymcontrol" style="text-decoration:none">Bli medlem →</a>
+      <div class="mship-plan" role="tabpanel" id="mship-699" aria-labelledby="mship-tab-699" hidden>
+        <div class="mship-plan-top"><h3 data-i18n="mem3_title">Autogiro 6 mån</h3></div>
+        <p class="mship-price"><span class="mship-num">699</span><span class="mship-unit" data-i18n="mship_unit">kr/mån</span></p>
+        <ul class="mship-list"><li data-i18n="mem3_check1">Obegränsat antal pass</li><li data-i18n="mem3_check2">6 månaders bindningstid</li><li data-i18n="mem3_check3">Flexibelt alternativ</li></ul>
+        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" rel="noopener" class="mship-btn"><span data-i18n="mship_join">Bli medlem</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="mship-plan" role="tabpanel" id="mship-599" aria-labelledby="mship-tab-599" hidden>
+        <div class="mship-plan-top"><h3 data-i18n="mship_junior">Junior 13–17 år</h3></div>
+        <p class="mship-price"><span class="mship-num">599</span><span class="mship-unit" data-i18n="mship_unit">kr/mån</span></p>
+        <ul class="mship-list"><li data-i18n="mem4_check1">För dig mellan 13–17 år</li><li data-i18n="mem4_check2">6 månaders bindningstid</li><li data-i18n="mem4_check3">Obegränsat antal pass</li></ul>
+        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" rel="noopener" class="mship-btn"><span data-i18n="mship_join">Bli medlem</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <div class="carousel-dots" id="membershipsFeaturedDots"></div>
 
-    <div class="memberships-grid memberships-grid-secondary reveal-stagger" id="membershipsSecondary">
-      <div class="membership-card compact">
-        <svg class="membership-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1z"/></svg>
-        <h3 data-i18n="mem5_title">Klippkort 10x</h3>
-        <p class="price" data-i18n="mem5_price">1 500 kr</p>
-        <ul class="membership-checklist">
-          <li data-i18n="mem5_check1">10 pass utan slutdatum</li>
-          <li data-i18n="mem5_check2">Träna när det passar dig</li>
-          <li data-i18n="mem5_check3">Kan delas med en vän</li>
-        </ul>
-        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" class="btn btn-ghost" data-i18n="mem5_btn" style="text-decoration:none">Köp klippkort →</a>
-      </div>
-      <div class="membership-card compact">
-        <svg class="membership-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg>
-        <h3 data-i18n="mem6_title">Årskort</h3>
-        <p class="price" data-i18n="mem6_price">7 750 kr</p>
-        <ul class="membership-checklist">
-          <li data-i18n="mem6_check1">Ett år i förskott</li>
-          <li data-i18n="mem6_check2">Obegränsat antal pass</li>
-          <li data-i18n="mem6_check3">Engångsbetalning</li>
-        </ul>
-        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" class="btn btn-ghost" data-i18n="mem6_btn" style="text-decoration:none">Köp årskort →</a>
-      </div>
-      <div class="membership-card compact">
-        <svg class="membership-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l9 4.5-9 4.5-9-4.5z"/><path d="M3 11v5c0 1.8 4 3.5 9 3.5s9-1.7 9-3.5v-5"/></svg>
-        <h3 data-i18n="mem1_title">Provpass</h3>
-        <p class="price" data-i18n="mem1_price">200 kr</p>
-        <ul class="membership-checklist">
-          <li data-i18n="mem1_check1">Prova ett pass</li>
-          <li data-i18n="mem1_check2">Utan att binda dig</li>
-          <li data-i18n="mem1_check3">Ingen utrustning behövs</li>
-        </ul>
-        <button class="btn btn-ghost open-modal" data-i18n="book_trial">Boka provpass →</button>
-      </div>
-    </div>
-    <div class="carousel-dots" id="membershipsSecondaryDots"></div>
-
-    <div class="membership-cta">
-      <div>
-        <p class="membership-cta-q" data-i18n="mem_cta_q">Söker du andra betalningsalternativ?</p>
-        <p data-i18n="mem_cta_text">Faktura, kontantbetalning, återkommande kortbetalning eller kort med startdatum hittar du i vår fullständiga shop.</p>
-      </div>
-      <div class="membership-cta-actions">
-        <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" class="btn mem-cta-all-btn" data-i18n="mem_cta_all" style="text-decoration:none">Visa alla medlemskap →</a>
-        <p class="membership-cta-secure" data-i18n="mem_cta_secure">🔒 Säker betalning via Gymcontrol</p>
-      </div>
+    <div class="mship-more">
+      <h3 class="mship-more-title" data-i18n="mship_more">Fler sätt att träna</h3>
+      <a class="mship-row" href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" rel="noopener"><span class="mship-row-name"><span data-i18n="mship_pack">Klippkort 10 pass</span><small data-i18n="mem5_check1">10 pass utan slutdatum</small></span><span class="mship-row-price" data-i18n="mem5_price">1 500 kr</span></a>
+      <a class="mship-row" href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" rel="noopener"><span class="mship-row-name"><span data-i18n="mem6_title">Årskort</span><small data-i18n="mem6_check1">Ett år i förskott</small></span><span class="mship-row-price" data-i18n="mem6_price">7 750 kr</span></a>
+      <button type="button" class="mship-row open-modal"><span class="mship-row-name"><span data-i18n="mem1_title">Provpass</span><small data-i18n="mem1_check2">Utan att binda dig</small></span><span class="mship-row-price" data-i18n="mem1_price">200 kr</span></button>
+      <p class="mship-foot"><span data-i18n="mem_cta_q">Söker du andra betalningsalternativ?</span> <a href="https://www.gymcontrol.se/global/webshop/index.php?uid=9074&action=membership" target="_blank" rel="noopener" data-i18n="mem_cta_all">Visa alla medlemskap →</a><br><span class="mship-secure" data-i18n="mem_cta_secure">🔒 Säker betalning via Gymcontrol</span></p>
     </div>
   </div>
 </section>
