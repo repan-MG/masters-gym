@@ -68,7 +68,7 @@ button{cursor:pointer;font-family:var(--sans)}
 .offer-banner:hover .offer-banner-arrow,.offer-banner:focus-visible .offer-banner-arrow{transform:translateX(3px)}
 .offer-banner>span{transition:opacity .25s ease}
 .offer-banner.is-switching>span{opacity:0}
-.offer-banner-count{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:inline-flex;gap:5px;align-items:center}
+.offer-banner-count{position:absolute;z-index:1;right:20px;top:50%;transform:translateY(-50%);display:inline-flex;gap:5px;align-items:center}
 .offer-banner-count i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .25s}
 .offer-banner-count i.on{background:var(--teal,#74C1BB)}
 @media(max-width:768px){
@@ -76,7 +76,12 @@ button{cursor:pointer;font-family:var(--sans)}
   .offer-banner-text{-webkit-line-clamp:2;line-clamp:2}
   .offer-banner-count{right:14px;flex-direction:column;gap:4px}
 }
-@media(prefers-reduced-motion:reduce){.offer-banner>span,.offer-banner-arrow{transition:none}}
+/* The teal glow sweeps across the bar once on load and when the offer changes, then rests on the left. */
+.offer-banner-text,.offer-banner-arrow{position:relative;z-index:1}
+.offer-banner::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;pointer-events:none;background:radial-gradient(ellipse 50% 160% at 50% 50%,rgba(116,194,188,.2),transparent 70%);opacity:0;transform:translateX(-60%)}
+.offer-banner.is-sweeping::after{animation:offerSweep 1.6s cubic-bezier(.45,0,.2,1) both}
+@keyframes offerSweep{0%{transform:translateX(-60%);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateX(260%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.offer-banner>span,.offer-banner-arrow{transition:none}.offer-banner.is-sweeping::after{animation:none}}
 .offer-modal-overlay.no-anim,.offer-modal-overlay.no-anim .offer-modal{transition:none}
 .offer-modal-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .offer-modal-nav button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(116,194,188,.35);background:transparent;color:var(--teal,#74C1BB);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}

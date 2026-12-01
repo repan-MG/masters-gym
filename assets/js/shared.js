@@ -128,7 +128,7 @@ try{(function(){
       const el=document.getElementById('offerBanner');
       if(!el||document.hidden||el.matches(':hover')||el.contains(document.activeElement)||document.getElementById('offerModalOverlay'))return;
       el.classList.add('is-switching');
-      setTimeout(()=>{ showOffer(offerIdx+1); renderOfferBanner(); el.classList.remove('is-switching'); },250);
+      setTimeout(()=>{ showOffer(offerIdx+1); renderOfferBanner(); el.classList.remove('is-switching'); sweepOfferBanner(el); },250);
     },6000);
   }
   // English visitors get the _en fields when the gym has filled them in, else the Swedish text.
@@ -205,6 +205,11 @@ try{(function(){
       })
       .catch(()=>{});
   }
+  // One slow teal sweep across the bar; restarts cleanly if called again.
+  function sweepOfferBanner(el){
+    if(!el||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+    el.classList.remove('is-sweeping'); void el.offsetWidth; el.classList.add('is-sweeping');
+  }
   function syncOfferBannerHeight(){
     const el=document.getElementById('offerBanner');
     document.documentElement.style.setProperty('--banner-h', el ? el.offsetHeight+'px' : '0px');
@@ -239,6 +244,8 @@ try{(function(){
       el.setAttribute('tabindex','0');
       document.body.insertBefore(el, document.body.firstChild);
       el.addEventListener('click',openOfferModal);
+      el.addEventListener('animationend',()=>el.classList.remove('is-sweeping'));
+      setTimeout(()=>sweepOfferBanner(el),500);
       el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openOfferModal(); } });
       window.addEventListener('resize',syncOfferBannerHeight);
     }
