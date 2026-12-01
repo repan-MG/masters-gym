@@ -1542,3 +1542,13 @@ button{cursor:pointer;font-family:var(--sans)}
 
 /* A class with no level (e.g. Fortsättning & Avancerat) shows no empty level pill. */
 .schedule-teaser-level:empty,.schedule-level:empty,.week-slot-level:empty{display:none}
+
+/* ── Mobile rhythm: one generous, consistent vertical spacing for every content section, so the site
+   breathes like the full-bleed "Bästa klubb" photo band instead of feeling packed. ── */
+@media(max-width:768px){
+  :root{--sec-y:104px}
+  .schedule-teaser,.classes,.about,.memberships,.reviews,.news-teaser,.social,.faq,.contact,.schedule,.news,.kids,.corporate,.coaches-section,.news-section{padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+  .values-body{padding:72px 20px var(--sec-y)!important}
+  .page-intro{padding-top:64px!important;padding-bottom:40px!important}
+  .page-content-wrap{padding-bottom:0!important}
+}
