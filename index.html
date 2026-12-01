@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/shared.css?v=20261201help">
+<link rel="stylesheet" href="assets/css/shared.css?v=20261201news2">
 </head>
 <body>
 
@@ -489,12 +489,10 @@
     <p class="section-label" data-i18n="news_label">Nyheter</p>
     <h2 class="section-title reveal" data-i18n="news_h2">SENASTE NYTT</h2>
   </div>
-  <div class="news-teaser-track-wrap">
-    <div class="news-teaser-track" id="newsTeaserTrack">
-      <p style="color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:0 40px">Laddar nyheter...</p>
-    </div>
+  <div class="nt-grid is-loading" id="newsTeaserGrid">
+    <p class="nt-empty">Laddar nyheter...</p>
   </div>
-  <div style="text-align:center;margin-top:36px">
+  <div class="nt-all">
     <a href="nyheter.html" class="btn btn-ghost" data-i18n="news_teaser_link">Se alla nyheter →</a>
   </div>
 </section>
@@ -677,7 +675,7 @@
   </div>
 </div>
 
-<script src="assets/js/shared.js?v=20261201sweep"></script>
+<script src="assets/js/shared.js?v=20261201news2"></script>
 </body>
 </html>
 
