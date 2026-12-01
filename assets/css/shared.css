@@ -1521,3 +1521,17 @@ button{cursor:pointer;font-family:var(--sans)}
 @media(max-width:768px){
   .modal-form input,.modal-form select{font-size:16px}
 }
+
+/* ── Hamburger menu: whole menu fits one screen. Sizes follow the visible height (dvh), so it works from
+   small phones up; the two buttons sit side by side; scrolling stays only as a fallback on tiny screens. ── */
+.mobile-menu{height:100dvh;padding:max(62px,calc(env(safe-area-inset-top) + 54px)) 20px max(18px,calc(env(safe-area-inset-bottom) + 14px));justify-content:safe center}
+.mobile-menu-head{gap:6px;margin-bottom:clamp(8px,1.6dvh,20px)}
+.mobile-menu-logo{width:clamp(54px,9dvh,96px)}
+.mobile-lang{margin-bottom:clamp(8px,1.6dvh,20px)}
+.mobile-link{padding:1px 0}
+.mobile-link-mask{padding-bottom:2px}
+.mobile-link-mask>span{font-size:clamp(20px,min(8.2vw,3.9dvh),40px);line-height:1.12}
+.mobile-menu-foot{margin-top:clamp(10px,2dvh,24px);width:100%;align-items:center}
+.mobile-menu-foot .mobile-cta-wrap{flex-direction:row;width:100%;max-width:340px;gap:10px}
+.mobile-menu-foot .mobile-cta{flex:1 1 0;min-width:0;padding:14px 6px !important;letter-spacing:.12em !important}
+.mobile-menu-watermark{bottom:5dvh;max-height:42dvh;width:auto;max-width:400px;aspect-ratio:1024/911;object-fit:contain}
