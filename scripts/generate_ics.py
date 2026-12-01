@@ -95,9 +95,16 @@ def normalize_day(value):
 
 def normalize_time(value):
     """'18.10', '18,10', '7:00' all become 'HH:MM'. Unreadable stays as typed."""
-    v = str(value).strip().replace('.', ':').replace(',', ':')
+    v = str(value).strip().replace('.', ':').replace(',', ':').replace(' ', '')
+    if v.isdigit() and len(v) in (3, 4):          # '1800', '700'
+        v = v[:-2] + ':' + v[-2:]
+    elif v.isdigit() and len(v) <= 2:             # '18'
+        v = v + ':00'
     parts = v.split(':')
-    if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+    if len(parts) == 3 and parts[2].isdigit():    # '18:00:00' from a time-formatted cell
+        parts = parts[:2]
+    if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit() \
+            and int(parts[0]) < 24 and int(parts[1]) < 60:
         return f'{int(parts[0]):02d}:{int(parts[1]):02d}'
     return v
 

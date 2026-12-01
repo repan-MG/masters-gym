@@ -92,12 +92,11 @@ def classes_on(rows, d):
     for r in rows:
         if ics.SWEDISH_DAY_TO_PYTHON_WEEKDAY.get(r['day']) != d.weekday():
             continue
-        dated = bool(r['valid_from'] or r['valid_to'])
         if r['valid_from'] and d < r['valid_from']:
             continue
         if r['valid_to'] and d > r['valid_to']:
             continue
-        if not dated and ics.closed_on(d):
+        if ics.closed_on(d, r):
             continue
         out.append(r)
     return sorted(out, key=lambda r: (r['time'], r['name']))
@@ -117,7 +116,9 @@ def day_layout(rows, d):
     # Only call a day closed if it normally has classes; an empty Saturday
     # is just an empty Saturday.
     if c and any(ics.SWEDISH_DAY_TO_PYTHON_WEEKDAY.get(r['day']) == d.weekday()
-                 and not (r['valid_from'] or r['valid_to']) for r in rows):
+                 and not (r['valid_from'] and d < r['valid_from'])
+                 and not (r['valid_to'] and d > r['valid_to'])
+                 and ics.closed_on(d, r) for r in rows):
         closed = c.get('label') or ''
     return {
         'classes': tuple((r['time'], r['name'], r['level'], first_cat(r)) for r in classes),

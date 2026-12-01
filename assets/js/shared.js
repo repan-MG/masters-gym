@@ -930,9 +930,12 @@ function foldText(t){
 const DAY_BY_PREFIX={man:'Måndag',tis:'Tisdag',ons:'Onsdag',tor:'Torsdag',fre:'Fredag',lor:'Lördag',son:'Söndag'};
 function normalizeDay(v){return DAY_BY_PREFIX[foldText(v).slice(0,3)]||String(v||'').trim();}
 function normalizeTime(v){
-  const t=String(v||'').trim().replace(/[.,]/g,':');
-  const m=t.match(/^(\d{1,2}):(\d{1,2})$/);
-  return m?m[1].padStart(2,'0')+':'+m[2].padStart(2,'0'):t;
+  // '18.10', '7:00', '1800', '18', '18:00:00' all become 'HH:MM'.
+  let t=String(v||'').trim().replace(/[.,]/g,':').replace(/\s+/g,'');
+  if(/^\d{3,4}$/.test(t))t=t.slice(0,-2)+':'+t.slice(-2);
+  else if(/^\d{1,2}$/.test(t))t=t+':00';
+  const m=t.match(/^(\d{1,2}):(\d{1,2})(?::\d{1,2})?$/);
+  return m&&+m[1]<24&&+m[2]<60?m[1].padStart(2,'0')+':'+m[2].padStart(2,'0'):t;
 }
 const CAT_COLUMN_NAMES=['nybörjare','fortsättning','barn & junior','alla nivåer','öppna pass'];
 // The level text decides first (Alla nivåer / Nivå 1 / Nivå 2 / Avancerade),
