@@ -1484,3 +1484,8 @@ button{cursor:pointer;font-family:var(--sans)}
   .schedule-teaser-row .schedule-teaser-level{font-size:8.5px;padding:3px 9px}
 }
 @media(prefers-reduced-motion:reduce){.schedule-teaser-row{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Snabbhjälp launcher: hidden over the homepage hero on mobile (class set in shared.js), fades in once the hero is passed. */
+.gymbot{transition:opacity .3s ease,transform .3s ease,visibility 0s linear 0s}
+.gymbot.gymbot--hero-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+@media(prefers-reduced-motion:reduce){.gymbot,.gymbot.gymbot--hero-hidden{transition:none;transform:none}}

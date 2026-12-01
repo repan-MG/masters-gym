@@ -516,6 +516,20 @@ try{(function(){
   }
 
   function closePanel(){root.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
+  // Homepage, mobile: keep the launcher out of the way while any part of the hero is on screen,
+  // show it once the hero has scrolled out, hide it again on the way back up. The hero element
+  // itself is the trigger, so it works for every phone height. Never hides an open panel.
+  (function(){
+    const hero=document.getElementById('hero');
+    if(!hero||!('IntersectionObserver' in window))return;
+    const mq=window.matchMedia('(max-width:768px)');
+    let heroInView=true;
+    function apply(){ root.classList.toggle('gymbot--hero-hidden', mq.matches&&heroInView&&!root.classList.contains('open')); }
+    new IntersectionObserver(es=>{ heroInView=es[es.length-1].isIntersecting; apply(); },{threshold:0}).observe(hero);
+    new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['class']});
+    mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply);
+    apply();
+  })();
 
   function renderScreen(key){
     const t=COPY[lang()];
