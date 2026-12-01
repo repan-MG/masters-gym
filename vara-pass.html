@@ -20,9 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/shared.css?v=20261201mship2">
+<link rel="stylesheet" href="assets/css/shared.css?v=20261201sp">
+<link rel="stylesheet" href="assets/css/subpages.css?v=20261201sp">
 </head>
-<body>
+<body class="sp sp-pass">
 
 <div class="modal-overlay" id="modal">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
@@ -173,13 +174,11 @@
   </div>
 </div>
 
-<section class="page-intro" style="padding:calc(var(--banner-h,0px) + 60px) 24px 0;max-width:760px;margin:0 auto;text-align:center">
-  <a href="index.html" style="display:inline-block;font-size:13px;color:var(--text);text-decoration:none">&larr; Tillbaka till startsidan</a>
-</section>
 <section class="classes" id="classes" style="border-top:none">
   <div class="classes-container">
+    <a class="sp-back" href="index.html"><span aria-hidden="true">&larr;</span> <span data-i18n="back_home">Tillbaka till startsidan</span></a>
     <p class="section-label" data-i18n="classes_label">Träning</p>
-    <h2 class="section-title reveal" data-i18n="classes_h2">VÅRA PASS</h2>
+    <h1 class="section-title reveal" data-i18n="classes_h2">VÅRA PASS</h1>
     <p class="classes-intro" data-i18n="classes_intro">Ny på kampsport eller van i ringen? Hitta rätt pass för din nivå.</p>
     <h3 class="timeline-heading" data-i18n="timeline_h1">Din väg framåt</h3>
     <div class="timeline">
@@ -386,6 +385,6 @@
   </div>
 </div>
 
-<script src="assets/js/shared.js?v=20261201mship"></script>
+<script src="assets/js/shared.js?v=20261201sp"></script>
 </body>
 </html>

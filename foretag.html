@@ -20,9 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/shared.css?v=20261201mship2">
+<link rel="stylesheet" href="assets/css/shared.css?v=20261201sp">
+<link rel="stylesheet" href="assets/css/subpages.css?v=20261201sp">
 </head>
-<body>
+<body class="sp sp-foretag">
 
 <div class="modal-overlay" id="modal">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
@@ -173,32 +174,30 @@
   </div>
 </div>
 
-<section class="page-intro" style="padding:calc(var(--banner-h,0px) + 130px) 24px 20px;max-width:760px;margin:0 auto;text-align:center">
-  <p class="section-label" style="justify-content:center;display:flex">För företag</p>
-  <h1 class="reveal-h2" style="font-size:clamp(32px,6vw,52px);margin-bottom:6px">TRÄNA TILLSAMMANS. PRESTERA BÄTTRE.</h1>
-  <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:560px;margin:0 auto 8px">Morgonpass med frukost, privata gruppass och teambuilding-events för ert företag.</p>
-  <a href="index.html" style="display:inline-block;margin-top:6px;font-size:13px;color:var(--text);text-decoration:none">&larr; Tillbaka till startsidan</a>
-</section>
-<section class="page-content-wrap" style="max-width:1100px;margin:0 auto;padding:0 24px 60px">
 <section class="corporate" id="corporate">
+  <div class="sp-head">
+    <a class="sp-back" href="index.html"><span aria-hidden="true">&larr;</span> <span data-i18n="back_home">Tillbaka till startsidan</span></a>
+    <p class="section-label" data-i18n="corp_label">För företag</p>
+    <h1 class="sp-title" data-i18n="corp_title">FÖRETAGS­TRÄNING</h1>
+    <p class="sp-lead" data-i18n="corp_lead">Privata gruppass, morgonträning med frukost och teambuilding för ert företag. Vi lägger upp passet efter er grupp, oavsett nivå.</p>
+    <div class="sp-cta">
+      <button class="btn btn-corp open-modal" data-pass="modal_opt6" data-i18n="corp_cta">Boka företagsträning</button>
+      <p class="corp-cta-note" data-i18n="corp_cta_note">Skräddarsydd offert inom 24 timmar. Inga bindande avtal.</p>
+    </div>
+  </div>
   <div class="corporate-container">
     <div class="corporate-content">
-      <p class="section-label" data-i18n="corp_label">För företag</p>
-      <h2 class="reveal-h2" data-i18n="corp_h2">TRÄNA TILLSAMMANS. PRESTERA BÄTTRE.</h2>
+      <h2 class="corp-sub" data-i18n="corp_h2">TRÄNA TILLSAMMANS. PRESTERA BÄTTRE.</h2>
       <p data-i18n="corp_p1">Masters Gym erbjuder skräddarsydda träningslösningar för företag och team.</p>
-      <p data-i18n="corp_p2">Morgonpass med frukost, privata gruppass och teambuilding-events.</p>
       <div class="corporate-features">
         <div class="corp-feature"><h3 data-i18n="corp_f1_title">Morgonträning</h3><p data-i18n="corp_f1_text">Kickstart dagen med träning, och ät frukost tillsammans efteråt om hungern slår till — innan arbetsdagen sätter igång.</p></div>
         <div class="corp-feature"><h3 data-i18n="corp_f2_title">Teambuilding</h3><p data-i18n="corp_f2_text">Svensexor, möhippor, födelsedags- och barnkalas, eller ett kul upplägg för kompisgänget.</p></div>
         <div class="corp-feature"><h3 data-i18n="corp_f4_title">Gruppass</h3><p data-i18n="corp_f4_text">Som engångsevent eller abonnemang, t.ex. en gång i veckan under hela terminer.</p></div>
         <div class="corp-feature"><h3 data-i18n="corp_f5_title">Lokal & catering</h3><p data-i18n="corp_f5_text">Vi hyr ut vår lokal och kan ordna catering till ert event.</p></div>
       </div>
-      <p class="corp-cta-note" data-i18n="corp_cta_note">Skräddarsydd offert inom 24 timmar. Inga bindande avtal.</p>
-      <button class="btn btn-corp open-modal" data-pass="modal_opt6" data-i18n="corp_cta">Boka företagsträning</button>
     </div>
-    <div class="corporate-media"><img id="corp_image" src="corporate-training.jpg" alt="Företagsträning — Masters Gym Stockholm"></div>
+    <figure class="corporate-media sp-photo"><img id="corp_image" src="corporate-training.jpg" alt="Företagsträning med mitsar på Masters Gym Stockholm"></figure>
   </div>
-</section>
 </section>
 <section class="contact" id="contact">
   <div class="contact-container">
@@ -299,6 +298,6 @@
   </div>
 </div>
 
-<script src="assets/js/shared.js?v=20261201mship"></script>
+<script src="assets/js/shared.js?v=20261201sp"></script>
 </body>
 </html>

@@ -1,0 +1,127 @@
+/* ── UNDERSIDOR ──────────────────────────────────────────────────────────────
+   Loaded only by the subpages (never by index.html), after shared.css, so the
+   approved homepage is untouched. Everything is scoped to body.sp and a
+   page class (sp-coacher, sp-junior, ...). Mobile first; desktop tweaks last.
+   Design language borrowed from the homepage: bold italic display headings,
+   dark surfaces, quiet teal light, real club photos, glass only on controls. */
+
+/* Shared page header: discreet back link, label, one bold italic h1, short lead */
+.sp .sp-head{max-width:1100px;margin:0 auto}
+.sp .sp-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;font-size:12.5px;letter-spacing:.02em;color:rgba(240,237,230,.62);text-decoration:none;transition:color .2s}
+.sp .sp-back:hover,.sp .sp-back:focus-visible{color:var(--teal)}
+.sp .sp-head .section-label{margin-bottom:10px}
+.sp .sp-title{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(40px,11.5vw,96px);line-height:.9;letter-spacing:.02em;text-transform:uppercase;color:var(--text);margin:0 0 16px;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+.sp .sp-lead{font-size:16px;font-weight:300;line-height:1.65;color:rgba(240,237,230,.8);max-width:46ch;margin:0}
+.sp .sp-glow{background:radial-gradient(circle 320px at 20% 0,rgba(116,194,188,.16),transparent 70%),radial-gradient(circle 380px at 100% 45%,rgba(116,194,188,.1),transparent 70%),var(--bg)}
+/* Photos get room and one clean frame */
+.sp .sp-photo{margin:0;border-radius:var(--radius-lg,18px);overflow:hidden;border:1px solid rgba(240,237,230,.08);box-shadow:0 30px 70px -36px rgba(116,194,188,.35);background:var(--bg2)}
+.sp .sp-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:none}
+
+/* ── 1. COACHER ── one header block, first portrait right under it */
+.sp-coacher .coaches-section{padding:28px 0 64px!important;background:radial-gradient(circle 360px at 50% 300px,rgba(116,194,188,.14),transparent 70%),var(--bg);border-top:0}
+.sp-coacher .sp-head{padding:0 20px}
+.sp-coacher .coach3d-wrap{padding:16px 0 8px}
+.sp-coacher .coach3d-thumbs{padding:6px 20px 0}
+.sp-coacher .coach3d-info{padding:22px 20px 0;min-height:0}
+.sp-coacher .coach3d-big-name{font-size:clamp(48px,14vw,96px);margin-bottom:12px}
+.sp-coacher .coach3d-pill{margin-bottom:12px}
+.sp-coacher .coach3d-bio{color:rgba(240,237,230,.8)}
+
+/* ── 2. BARN & JUNIOR ── intro, photo, age groups right next to it */
+.sp-junior .kids{padding:28px 20px 72px!important;background:radial-gradient(circle 340px at 15% 0,rgba(116,194,188,.15),transparent 70%),radial-gradient(circle 380px at 100% 55%,rgba(116,194,188,.09),transparent 70%),var(--bg);border-top:0}
+.sp-junior .sp-head{margin-bottom:24px}
+.sp-junior .kids-container{gap:22px;align-items:start}
+.sp-junior .kids-media{aspect-ratio:1/1}
+.sp-junior .kids-media img{height:100%;object-position:50% 32%}
+.sp-junior .kids-tabs-label{color:rgba(240,237,230,.7);margin-bottom:10px}
+.sp-junior .kids-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:22px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.sp-junior .kids-tab{border:0;border-radius:999px;background:transparent;padding:11px 6px;font-size:10.5px;letter-spacing:.1em;line-height:1.35;color:rgba(240,237,230,.72)}
+.sp-junior .kids-tab.active{background:rgba(116,194,188,.18);color:var(--text);box-shadow:inset 0 0 0 1px rgba(116,194,188,.55),0 0 16px -6px rgba(116,194,188,.6)}
+.sp-junior .kids-tab:hover{background:rgba(116,194,188,.12);color:var(--text)}
+.sp-junior .kids-panel p,.sp-junior .kids-content p{color:rgba(240,237,230,.78);font-size:15.5px;line-height:1.75}
+.sp-junior .kids-equip{color:var(--text)!important}
+.sp-junior .kids-safety-note{color:rgba(240,237,230,.7)}
+.sp-junior .kids-content .btn{border-radius:999px}
+
+/* ── 3. FÖRETAG ── clear h1, lead, contact button up top, photo lifted */
+.sp-foretag .corporate{padding:28px 20px 72px!important;border-top:0;background:radial-gradient(circle 340px at 15% 0,rgba(116,194,188,.15),transparent 70%),radial-gradient(circle 380px at 100% 60%,rgba(116,194,188,.09),transparent 70%),var(--bg)}
+.sp-foretag .corporate::before{display:none}
+.sp-foretag .sp-head{margin-bottom:24px}
+.sp-foretag .sp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px}
+.sp-foretag .sp-cta .btn{border-radius:999px}
+.sp-foretag .sp-cta .corp-cta-note{margin:0;color:rgba(240,237,230,.7)}
+.sp-foretag .corporate-container{gap:28px;align-items:start}
+.sp-foretag .corporate-media{order:-1;aspect-ratio:4/3}
+.sp-foretag .corporate-media img{height:100%;object-position:62% 40%}
+.sp-foretag .corp-sub{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(28px,8vw,40px);line-height:.95;letter-spacing:.02em;margin:0 0 14px;text-transform:uppercase}
+.sp-foretag .corporate-content p{color:rgba(240,237,230,.78);font-size:15.5px}
+.sp-foretag .corporate-features{grid-template-columns:1fr;gap:10px;margin:22px 0 0}
+.sp-foretag .corp-feature{padding:16px 18px}
+.sp-foretag .corp-feature p{font-size:13.5px;color:rgba(240,237,230,.72)}
+
+/* ── 4. VÅRA PASS ── back link next to the heading, timeline starts sooner */
+.sp-pass .classes{padding-top:24px!important}
+.sp-pass .classes .section-title{margin-bottom:14px}
+.sp-pass .classes-intro{margin:0 auto 22px}
+.sp-pass .timeline-heading{margin-top:8px}
+
+/* ── 5. SCHEMA ── back link near heading; help button kept off the times */
+.sp-schema .schedule{padding-top:24px!important}
+.sp-schema .schedule-header .sp-back{margin-bottom:14px}
+.sp-schema .schedule-day-empty{grid-column:1/-1;padding:28px 20px;border:1px dashed rgba(116,194,188,.3);border-radius:var(--radius-md,14px);color:rgba(240,237,230,.75);font-size:15px;text-align:center}
+.sp-schema .schedule-tab.is-empty{opacity:.55}
+@media(max-width:768px){
+  /* Snabbhjälp stays a small round button in the corner: always reachable, never
+     expanding into a label over class times, and the list can scroll past it. */
+  .sp-schema .gymbot{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .sp-schema .gymbot-toggle,.sp-schema .gymbot-toggle.popped{opacity:1;visibility:visible;transform:none;min-width:44px;width:44px;padding:0 11px}
+  .sp-schema .gymbot-toggle .gymbot-toggle-label{display:none}
+  .sp-schema .gymbot-bubble{display:none}
+  .sp-schema .schedule{padding-bottom:96px!important}
+}
+
+/* ── 6. PT ── jump links to each coach; names clear the sticky menu */
+.sp-pt .sp-jump{display:flex;justify-content:center;gap:10px;margin:16px 0 4px}
+.sp-pt .sp-jump a{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--text);text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(116,194,188,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,background .2s}
+.sp-pt .sp-jump a:hover,.sp-pt .sp-jump a:focus-visible{border-color:var(--teal);background:rgba(116,194,188,.12)}
+.sp-pt .sp-jump a::after{content:'↓';font-size:12px;color:var(--teal)}
+.sp-pt [id="thamer"],.sp-pt [id="tanja"]{scroll-margin-top:calc(var(--banner-h,0px) + 92px)}
+
+/* ── 7. NYHETER ── one frame per card, photo uses the full card width */
+.sp-nyheter .news-section{padding-top:24px!important}
+.sp-nyheter .news-section .section-title{margin-bottom:28px}
+.sp-nyheter .news-grid{gap:20px;margin-top:0}
+.sp-nyheter .news-card{padding:0;overflow:hidden}
+.sp-nyheter .news-card-media{margin:0;aspect-ratio:4/3;background:var(--bg);border-bottom:1px solid rgba(240,237,230,.08)}
+.sp-nyheter .news-card-media .news-card-img{display:block;width:100%;height:100%;margin:0;border-radius:0;object-fit:cover;background:none}
+.sp-nyheter .news-card-media .news-card-img-fallback{object-fit:contain;padding:18% 26%;opacity:.45}
+.sp-nyheter .news-card-text{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
+.sp-nyheter .news-meta{margin-bottom:12px}
+.sp-nyheter .news-date{font-size:11.5px;letter-spacing:.04em;color:rgba(240,237,230,.74)}
+.sp-nyheter .news-card-teaser{color:rgba(240,237,230,.76);font-size:14px}
+.sp-nyheter .news-card-footer{margin-top:18px;padding-top:16px}
+
+/* ── Desktop ── */
+@media(min-width:900px){
+  .sp .sp-back{margin-bottom:22px}
+  .sp-coacher .coaches-section{padding-top:56px!important}
+  .sp-coacher .sp-head{padding:0 40px}
+  .sp-junior .kids,.sp-foretag .corporate{padding:56px 40px 110px!important}
+  .sp-junior .kids-container{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}
+  .sp-junior .kids-media{aspect-ratio:4/5;position:sticky;top:100px}
+  .sp-foretag .corporate-container{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px}
+  .sp-foretag .corporate-media{order:0;aspect-ratio:4/5;position:sticky;top:100px}
+  .sp-foretag .corporate-features{grid-template-columns:1fr 1fr}
+  .sp-pass .classes,.sp-schema .schedule,.sp-nyheter .news-section{padding-top:48px!important}
+}
+.sp-coacher .sp-head .section-label,.sp-coacher .sp-head .sp-title{padding:0}
+.sp-pass .classes-container>.sp-back{display:flex;justify-content:center;width:max-content;margin-left:auto;margin-right:auto}
+.sp-schema .schedule-header h1{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(48px,6vw,80px);letter-spacing:.04em;line-height:1;margin:0}
+@media(max-width:768px){
+  /* View switch first, then the weekday tabs it controls */
+  .sp-schema .schedule-view-toggle{order:-1}
+}
+/* Portrait and landscape photos fill the same 4:3 frame (cover + focal point) */
+.sp-nyheter .news-card-media{position:relative;overflow:hidden}
+.sp-nyheter .news-card-media .news-card-img{position:absolute;inset:0}
+@media(min-width:900px){.sp-pt [id="thamer"],.sp-pt [id="tanja"]{scroll-margin-top:calc(var(--banner-h,0px) + 262px)}}

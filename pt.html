@@ -20,9 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/shared.css?v=20261201mship2">
+<link rel="stylesheet" href="assets/css/shared.css?v=20261201sp">
+<link rel="stylesheet" href="assets/css/subpages.css?v=20261201sp">
 </head>
-<body>
+<body class="sp sp-pt">
 
 <div class="modal-overlay" id="modal">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
@@ -177,7 +178,8 @@
   <p class="section-label" style="justify-content:center;display:flex;color:var(--text)">Personlig träning</p>
   <h1 class="reveal-h2" style="font-size:clamp(32px,6vw,52px);margin-bottom:6px"><span data-i18n="pt_page_h1">PT MED THAMER &amp; TANJA</span></h1>
   <p style="color:var(--muted);font-size:15px;font-weight:300;max-width:560px;margin:0 auto 8px"><span data-i18n="pt_page_sub">Skräddarsydd personlig träning med två av våra coacher, för dig eller ditt barn. Välj den tränare som passar dina mål.</span></p>
-  <a href="index.html" style="display:inline-block;margin-top:6px;font-size:13px;color:var(--text);text-decoration:none">&larr; Tillbaka till startsidan</a>
+  <nav class="sp-jump" aria-label="Tränare" data-i18n-aria="pt_jump_label"><a href="#thamer">Thamer</a><a href="#tanja">Tanja</a></nav>
+  <a href="index.html" class="sp-back" style="margin:10px 0 0"><span aria-hidden="true">&larr;</span> <span data-i18n="back_home">Tillbaka till startsidan</span></a>
 </section>
 <section class="page-content-wrap" style="max-width:1100px;margin:0 auto;padding:0 24px 60px">
 <div class="founder-container" style="margin-bottom:80px">
@@ -186,7 +188,7 @@
     <div class="founder-bar"><span data-i18n="coach_bar">MASTERS GYM · HEAD COACH</span></div>
   </div>
   <div>
-    <p class="founder-label" data-i18n="coach_label">Head Coach</p>
+    <p id="thamer" class="founder-label" data-i18n="coach_label">Head Coach</p>
     <h2 class="founder-h2 reveal-h2">THAMER</h2>
     <p class="founder-text" data-i18n="coach_text">Thamer är huvudtränaren på Masters Gym. Han har en lång och imponerande meritlista med stora internationella framgångar — både som tävlande och som coach.</p>
     <div class="coach-pt-ctas" style="margin:4px 0 18px">
@@ -216,7 +218,7 @@
     <div class="founder-bar"><span data-i18n="tanja_bar">MASTERS GYM · COACH</span></div>
   </div>
   <div>
-    <p class="founder-label" data-i18n="tanja_label">Coach · PT</p>
+    <p id="tanja" class="founder-label" data-i18n="tanja_label">Coach · PT</p>
     <h2 class="founder-h2 reveal-h2">TANJA</h2>
     <p class="founder-text" data-i18n="tanja_pt_text">Tanja har tränat kickboxning sedan 2010 och varit coach på Masters Gym sedan 2022. Hon håller i våra nybörjar- och fyspass, och passar perfekt om du vill komma igång, bygga grundteknik eller komma i form i din egen takt.</p>
     <div class="coach-pt-ctas" style="margin-top:22px">
@@ -364,6 +366,6 @@
   </div>
 </div>
 
-<script src="assets/js/shared.js?v=20261201mship"></script>
+<script src="assets/js/shared.js?v=20261201sp"></script>
 </body>
 </html>
