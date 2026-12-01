@@ -1557,3 +1557,7 @@ button{cursor:pointer;font-family:var(--sans)}
    Both glows sit the same distance from the seam so they read as one pair split by the line. ── */
 .social{background:radial-gradient(circle 320px at 50% 10%,rgba(116,194,188,0.14),transparent 70%),radial-gradient(circle 320px at 50% calc(100% - 90px),rgba(116,194,188,0.14),transparent 70%),var(--bg)}
 .faq{border-top:1px solid var(--line);background:radial-gradient(circle 320px at 50% 90px,rgba(116,194,188,0.14),transparent 70%),radial-gradient(circle 320px at 50% 90%,rgba(116,194,188,0.14),transparent 70%),var(--bg)}
+
+/* ── Closed days (a "Stängt" row in the sheet, e.g. Christmas break) ── */
+.week-slot.is-closed,.schedule-card.is-closed{border-style:dashed;border-color:rgba(116,194,188,.25);background:transparent;box-shadow:none}
+.week-slot.is-closed .week-slot-name,.schedule-card.is-closed h3{color:var(--muted);letter-spacing:.08em;text-transform:uppercase}

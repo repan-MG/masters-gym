@@ -137,6 +137,20 @@ def is_cancelled(status_value):
     return 'inställ' in str(status_value).strip().lower()
 
 
+# Filled by parse_csv: date ranges from rows whose Pass is "Stängt". They close
+# the ordinary (undated) schedule on those dates; rows with their own dates
+# still run. Mirrors closuresFrom()/showsOn() in assets/js/shared.js.
+CLOSURES = []
+
+
+def is_closure_name(name):
+    return name.strip().lower().strip('.!') in ('stängt', 'stangt')
+
+
+def closed_on(d):
+    return any(c['start'] <= d <= c['end'] for c in CLOSURES)
+
+
 def parse_csv(raw):
     """Parse the schedule CSV into row dicts, keyed by header name."""
     reader = csv.reader(io.StringIO(raw))
@@ -176,6 +190,14 @@ def parse_csv(raw):
         day = normalize_day(get(COL_DAY))
         start, end = normalize_time(get(COL_START)), normalize_time(get(COL_END))
         name = get(COL_NAME)
+        if is_closure_name(name):
+            c_from = parse_sheet_date(get_any(cols, COLS_FROM))
+            c_to = parse_sheet_date(get_any(cols, COLS_TO)) or c_from
+            if c_from:
+                CLOSURES.append({'start': c_from, 'end': c_to})
+            else:
+                print(f'WARNING: a "Stängt" row has no Gäller från date, ignoring it', file=sys.stderr)
+            continue
         if not day or not start or not name:
             skipped += 1
             continue
@@ -440,7 +462,8 @@ def compute_exdates(row, anchor, periods, exceptions_by_date):
             e['pass'].strip().lower() == name_lower and is_cancelled(e['typ'])
             for e in exceptions_by_date.get(d, [])
         )
-        if in_period or cancelled:
+        closed = not (row.get('valid_from') or row.get('valid_to')) and closed_on(d)
+        if in_period or cancelled or closed:
             excl.append(d)
         d += timedelta(days=7)
     return excl

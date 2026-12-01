@@ -596,7 +596,7 @@ try{(function(){
           for(let offset=0;offset<7&&upcoming.length<3;offset++){
             const dayIdx=(todayIdx+offset)%7;
             const dayName=dagOrderLocal[dayIdx];
-            const rows=(scheduleData.byDay[dayName]||[]).filter(r=>!isCancelled(r)).slice().sort((a,b)=>(a.Tid||'').localeCompare(b.Tid||''));
+            const rows=(scheduleData.byDay[dayName]||[]).filter(r=>!r._closed&&!isCancelled(r)).slice().sort((a,b)=>(a.Tid||'').localeCompare(b.Tid||''));
             rows.forEach(r=>{
               if(upcoming.length>=3)return;
               if(offset===0&&(r.Tid||'')<nowStr)return;
@@ -984,17 +984,43 @@ function sheetDateISO(v){
   if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
   return '';
 }
-function inDateRange(r){
-  const t=new Date();
-  const today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
-  const from=sheetDateISO(rowField(r,['Gäller från','Från']));
-  const to=sheetDateISO(rowField(r,['Gäller till','Till']));
-  if(from&&today<from)return false;
-  if(to&&today>to)return false;
+// Dates are checked against the day the class actually happens (each weekday
+// tab shows its next occurrence), not against today, so a one-day Christmas
+// class shows on its own day and nowhere else.
+function rowRange(r){
+  return{from:sheetDateISO(rowField(r,['Gäller från','Från'])),to:sheetDateISO(rowField(r,['Gäller till','Till']))};
+}
+function isDatedRow(r){const x=rowRange(r);return !!(x.from||x.to);}
+function inDateRange(r,iso){
+  if(!iso){const t=new Date();iso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+  const {from,to}=rowRange(r);
+  if(from&&iso<from)return false;
+  if(to&&iso>to)return false;
   return true;
 }
-function isActiveRow(r){
-  if(!inDateRange(r))return false;
+// A row whose Pass is "Stängt" closes the ordinary schedule (rows without
+// dates) for its Gäller från–till dates, e.g. Christmas or summer break.
+// Rows with their own dates are deliberate special classes and still show.
+// Its Nivå text, if any, is shown to visitors as the reason.
+// Mirrors closures in scripts/generate_ics.py; change both together.
+function isClosureRow(r){
+  const p=String(r.Pass||'').trim().toLowerCase().replace(/[.!]/g,'');
+  return p==='stängt'||p==='stangt';
+}
+function closuresFrom(rawRows){
+  return rawRows.filter(isClosureRow).map(r=>{
+    const {from,to}=rowRange(r);
+    return{from,to:to||from,label:String(r['Nivå']||r['Niva']||'').trim()};
+  }).filter(c=>c.from);
+}
+function closureOn(closures,iso){return closures.find(c=>c.from<=iso&&iso<=c.to)||null;}
+function showsOn(r,iso,closures){
+  if(!isActiveRow(r,iso))return false;
+  if(!isDatedRow(r)&&closureOn(closures,iso))return false;
+  return true;
+}
+function isActiveRow(r,iso){
+  if(!inDateRange(r,iso))return false;
   if(r.Aktiv===undefined)return true;   // no Aktiv column at all = everything active
   return isChecked(r.Aktiv);
 }
@@ -1067,7 +1093,7 @@ function renderSchedule(){
   };
   if(scheduleView==='week'){
     tabsEl.style.display='none';
-    content.innerHTML=`<div class="week-grid">${days.map(day=>`<div class="week-col"><div class="week-day-header">${esc(day)}</div><div class="week-day-slots">${byDay[day].map(r=>{const pl=splitPassLevel(r['Nivå']||r['Niv\u00e5']||'');const cats=getRowCats(r);return `<div class="week-slot${isCancelled(r)?' is-cancelled':''}${dimClass(r)}" style="--cat-color:${catAccentColor(cats)}"><span class="week-slot-line"></span><div class="week-slot-time">${esc(r.Tid)}${r.Pass?'–'+esc(r.Pass):''}</div><div class="week-slot-name">${esc(pl.name)}</div><span class="week-slot-level">${esc(pl.level)}</span>${isCancelled(r)?' <span class="schedule-cancelled-badge">Inställt</span>':''}</div>`}).join('')}</div></div>`).join('')}</div>`;
+    content.innerHTML=`<div class="week-grid">${days.map(day=>`<div class="week-col"><div class="week-day-header">${esc(day)}</div><div class="week-day-slots">${byDay[day].map(r=>{if(r._closed)return `<div class="week-slot is-closed"><div class="week-slot-name">Stängt</div>${r.label?`<span class="week-slot-level">${esc(r.label)}</span>`:''}</div>`;const pl=splitPassLevel(r['Nivå']||r['Niv\u00e5']||'');const cats=getRowCats(r);return `<div class="week-slot${isCancelled(r)?' is-cancelled':''}${dimClass(r)}" style="--cat-color:${catAccentColor(cats)}"><span class="week-slot-line"></span><div class="week-slot-time">${esc(r.Tid)}${r.Pass?'–'+esc(r.Pass):''}</div><div class="week-slot-name">${esc(pl.name)}</div><span class="week-slot-level">${esc(pl.level)}</span>${isCancelled(r)?' <span class="schedule-cancelled-badge">Inställt</span>':''}</div>`}).join('')}</div></div>`).join('')}</div>`;
   }else{
     tabsEl.style.display='';
     tabsEl.innerHTML='<div class="schedule-tab-pill"></div>'+days.map((d,i)=>`<button class="schedule-tab ${i===0?'active':''}" data-day="${esc(d)}">${esc(d)}</button>`).join('');
@@ -1095,7 +1121,7 @@ function renderSchedule(){
     window.addEventListener('resize',updateTabAffordance);
     requestAnimationFrame(updateTabAffordance);
     function renderDay(day){
-      content.innerHTML=`<div class="schedule-grid">${byDay[day].map(r=>{const pl=splitPassLevel(r['Nivå']||r['Niv\u00e5']||'');const cats=getRowCats(r);return `<div class="schedule-card${isCancelled(r)?' is-cancelled':''}${dimClass(r)}" style="--cat-color:${catAccentColor(cats)}"><span class="schedule-card-accent"></span><span class="schedule-card-line"></span><div class="schedule-time">${esc(r.Tid)}${r.Pass?'–'+esc(r.Pass):''}</div><div class="schedule-info"><h3>${esc(pl.name)}${isCancelled(r)?' <span class="schedule-cancelled-badge">Inställt</span>':''}</h3><span class="schedule-level">${esc(pl.level)}</span></div></div>`}).join('')}</div>`;
+      content.innerHTML=`<div class="schedule-grid">${byDay[day].map(r=>{if(r._closed)return `<div class="schedule-card is-closed"><div class="schedule-info"><h3>Stängt</h3>${r.label?`<span class="schedule-level">${esc(r.label)}</span>`:''}</div></div>`;const pl=splitPassLevel(r['Nivå']||r['Niv\u00e5']||'');const cats=getRowCats(r);return `<div class="schedule-card${isCancelled(r)?' is-cancelled':''}${dimClass(r)}" style="--cat-color:${catAccentColor(cats)}"><span class="schedule-card-accent"></span><span class="schedule-card-line"></span><div class="schedule-time">${esc(r.Tid)}${r.Pass?'–'+esc(r.Pass):''}</div><div class="schedule-info"><h3>${esc(pl.name)}${isCancelled(r)?' <span class="schedule-cancelled-badge">Inställt</span>':''}</h3><span class="schedule-level">${esc(pl.level)}</span></div></div>`}).join('')}</div>`;
       addScheduleAnimations();
     }
     renderDay(days[0]);
@@ -1170,7 +1196,19 @@ async function loadSchedule(){
     const res=await fetch(CSV_SCHEMA);
     if(!res.ok)throw new Error('bad response');
     const text=await res.text();
-    const normalRows=parseCSV(text).filter(isActiveRow).map(normalizeScheduleRow);
+    const rawRows=parseCSV(text);
+    const closures=closuresFrom(rawRows);
+    const occursOn=r=>{const d=nextDateForDay(normalizeDay(r.Dag));return d?toISODate(d):'';};
+    const normalRows=rawRows.filter(r=>!isClosureRow(r)).filter(r=>{
+      const iso=occursOn(r);
+      return iso?showsOn(r,iso,closures):isActiveRow(r);  // bad day names are still logged below
+    }).map(normalizeScheduleRow);
+    // Weekdays that normally have classes but fall inside a closure this week.
+    const closedDays={};
+    rawRows.filter(r=>!isClosureRow(r)&&!isDatedRow(r)).forEach(r=>{
+      const day=normalizeDay(r.Dag);const iso=occursOn(r);if(!iso)return;
+      const c=closureOn(closures,iso);if(c)closedDays[day]={label:c.label,iso};
+    });
 
     const [periodRows,tempClassRows,exceptionRows]=await Promise.all([
       fetchCSVSafe(CSV_TEMP_PERIODS),fetchCSVSafe(CSV_TEMP_CLASSES),fetchCSVSafe(CSV_EXCEPTIONS)
@@ -1234,6 +1272,7 @@ async function loadSchedule(){
 
     updateSubscribeCounts(rows);
     const byDay={};rows.forEach(r=>{if(!byDay[r.Dag])byDay[r.Dag]=[];byDay[r.Dag].push(r);});
+    Object.keys(closedDays).forEach(day=>{if(!byDay[day])byDay[day]=[{_closed:true,label:closedDays[day].label}];});
     const days=Object.keys(byDay).sort((a,b)=>dagOrder.indexOf(a)-dagOrder.indexOf(b));
     scheduleData={byDay,days};renderSchedule();
 
@@ -1244,6 +1283,13 @@ async function loadSchedule(){
       infoMsgs.unshift(`Just nu gäller ${namn} (${activePeriod.Start.trim()}–${activePeriod.Slut.trim()}).`);
     }
     infoMsgs.push(...extraMessages);
+    const todayISO=toISODate(new Date());
+    const weekEnd=new Date();weekEnd.setDate(weekEnd.getDate()+6);const weekEndISO=toISODate(weekEnd);
+    const fmt=iso=>{const [y,m,d]=iso.split('-').map(Number);return d+' '+['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'][m-1];};
+    closures.filter(c=>c.from<=weekEndISO&&c.to>=todayISO).forEach(c=>{
+      if(c.from===c.to)infoMsgs.push('Stängt '+fmt(c.from)+(c.label?' ('+c.label+')':'')+'.');
+      else infoMsgs.push((c.label||'Ändrat schema')+' gäller '+fmt(c.from)+' – '+fmt(c.to)+'. Passen nedan visar vad som gäller de dagarna.');
+    });
     if(infoMsgs.length){
       infoBox.style.display='flex';
       infoBox.innerHTML=`<span class="schedule-info-icon">i</span><span class="schedule-info-text"><span class="schedule-info-label">Viktig information</span>${infoMsgs.map(esc).join('<br>')}</span>`;
@@ -1276,9 +1322,15 @@ async function loadScheduleTeaser(){
     const res=await fetch(CSV_SCHEMA);
     if(!res.ok)throw new Error('bad response');
     const text=await res.text();
-    const rows=parseCSV(text).filter(isActiveRow).map(normalizeScheduleRow).filter(r=>{
+    const rawRows=parseCSV(text);
+    const closures=closuresFrom(rawRows);
+    // Keep every row that could show in the next week; each day below then
+    // checks the row's dates and any closure against that day's real date.
+    const rows=rawRows.filter(r=>!isClosureRow(r)).map(normalizeScheduleRow).filter(r=>{
       const day=(r.Dag||'').trim(),time=(r.Tid||'').trim(),name=(r.Pass||'').trim();
-      return dagOrder.includes(day)&&time&&name;
+      if(!(dagOrder.includes(day)&&time&&name))return false;
+      if(r.Aktiv!==undefined&&!isChecked(r.Aktiv))return false;
+      return true;
     });
     if(!rows.length){el.innerHTML='<p class="schedule-teaser-empty">Schemat är tomt just nu.</p>';return;}
     const byDay={};rows.forEach(r=>{(byDay[r.Dag]=byDay[r.Dag]||[]).push(r);});
@@ -1296,7 +1348,8 @@ async function loadScheduleTeaser(){
     for(let offset=0;offset<7;offset++){
       const d=new Date(now);d.setDate(now.getDate()+offset);
       const dayName=dayNames[d.getDay()];
-      let dayRows=(byDay[dayName]||[]).filter(r=>!isCancelled(r));
+      const iso=toISODate(d);
+      let dayRows=(byDay[dayName]||[]).filter(r=>!isCancelled(r)&&showsOn(r,iso,closures));
       if(offset===0){
         dayRows=dayRows.filter(r=>{const mins=timeToMinutes(r.Tid);return mins===null||mins>=nowMinutes;});
       }
