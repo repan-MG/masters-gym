@@ -194,7 +194,7 @@ def parse_csv(raw):
             c_from = parse_sheet_date(get_any(cols, COLS_FROM))
             c_to = parse_sheet_date(get_any(cols, COLS_TO)) or c_from
             if c_from:
-                CLOSURES.append({'start': c_from, 'end': c_to})
+                CLOSURES.append({'start': c_from, 'end': c_to, 'label': get(COL_LEVEL)})
             else:
                 print(f'WARNING: a "Stängt" row has no Gäller från date, ignoring it', file=sys.stderr)
             continue

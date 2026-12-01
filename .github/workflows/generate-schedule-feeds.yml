@@ -7,6 +7,8 @@ on:
   push:
     paths:
       - 'scripts/generate_ics.py'
+      - 'scripts/generate_schedule_pdf.py'
+      - 'mg-logo-dark.png'
       - '.github/workflows/generate-schedule-feeds.yml'
 
 permissions:
@@ -31,6 +33,14 @@ jobs:
       - name: Generate .ics feeds from the schedule
         run: python3 scripts/generate_ics.py
 
+      - name: Generate printable schedule PDF
+        # Never blocks the calendar feeds: if the PDF step fails, the feeds
+        # above are still committed and the last good PDF stays online.
+        continue-on-error: true
+        run: |
+          pip install --quiet reportlab==4.2.5
+          python3 scripts/generate_schedule_pdf.py
+
       - name: Commit updated feeds if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -40,7 +50,7 @@ jobs:
             echo "No schedule changes, nothing to commit."
             exit 0
           fi
-          git commit -m "Auto-update schedule calendar feeds"
+          git commit -m "Auto-update schedule calendar feeds and PDF"
           # Another commit can land on main between our checkout and our push,
           # which makes the push non-fast-forward and fails the whole run even
           # though the feeds generated fine. Rebase onto whatever is on main
