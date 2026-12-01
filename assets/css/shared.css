@@ -1668,13 +1668,12 @@ button{cursor:pointer;font-family:var(--sans)}
 @media(prefers-reduced-motion:reduce){.nt-main,.nt-main-media img,.nt-item,.nt-item-arrow{transition:none}.nt-main:hover .nt-main-media img{transform:none}}
 
 /* ── VÅRA PASS (startsidan): shorter scroll between the stacked cards on phones/tablets.
-   The scroll needed per card is card height + gap, so the gap shrinks and the phone card gets a
-   slightly wider photo crop and tighter text spacing. Same cards, same text, same stacking. ── */
+   The scroll needed per card is card height + gap, so the gap shrinks and the text spacing is
+   tighter. Photos keep their original crop. Same cards, same text, same stacking. ── */
 @media(max-width:1024px){#passStack .pass-stack-gap{height:28px}}
 @media(max-width:767px){
   #passStack .pass-stack-gap{height:22px}
   #passStack .pass-card{--stick-top:120px}
-  #passStack .pass-card-bg{aspect-ratio:2/1;object-position:center 38%}
   #passStack .pass-card-inner{padding:16px 18px 18px}
   #passStack .pass-card-pill{margin-bottom:6px}
   #passStack .pass-card-bio{line-height:1.5;margin:8px 0 14px}
