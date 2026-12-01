@@ -1275,6 +1275,8 @@ async function loadScheduleTeaser(){
       return parseInt(m[1],10)*60+parseInt(m[2],10);
     }
     let picked=[],pickedDayName='',isToday=false;
+    // Mobile rows: the next two sessions in time order, which can run into the next day.
+    const upcoming=[];
     for(let offset=0;offset<7;offset++){
       const d=new Date(now);d.setDate(now.getDate()+offset);
       const dayName=dayNames[d.getDay()];
@@ -1283,14 +1285,23 @@ async function loadScheduleTeaser(){
         dayRows=dayRows.filter(r=>{const mins=timeToMinutes(r.Tid);return mins===null||mins>=nowMinutes;});
       }
       dayRows.sort((a,b)=>(a.Tid||'').localeCompare(b.Tid||''));
-      if(dayRows.length){picked=dayRows.slice(0,4);pickedDayName=dayName;isToday=offset===0;break;}
+      if(dayRows.length&&!picked.length){picked=dayRows.slice(0,4);pickedDayName=dayName;isToday=offset===0;}
+      const rel=offset===0?'Idag':offset===1?'Imorgon':dayName;
+      dayRows.forEach(r=>{if(upcoming.length<2)upcoming.push({r,rel,today:offset===0});});
+      if(picked.length&&upcoming.length>=2)break;
     }
     if(!picked.length){el.innerHTML='<p class="schedule-teaser-empty">Inga kommande pass hittades.</p>';return;}
     const dayLabel=isToday?'Idag · '+pickedDayName:pickedDayName;
-    el.innerHTML=picked.map(r=>{
+    const cards=picked.map(r=>{
       const pl=splitPassLevel(r['Nivå']||r['Niv\u00e5']||'');
       return `<div class="schedule-teaser-card"><div class="schedule-teaser-day${isToday?' is-today':''}">${esc(dayLabel)}</div><div class="schedule-teaser-time">${esc(r.Tid)}</div><div class="schedule-teaser-name">${esc(pl.name)}</div><span class="schedule-teaser-level">${esc(pl.level)}</span></div>`;
     }).join('');
+    const rowsHtml=upcoming.map(({r,rel,today})=>{
+      const pl=splitPassLevel(r['Nivå']||r['Niv\u00e5']||'');
+      const start=((r.Tid||'').split(/[-–]/)[0]||'').trim();
+      return `<div class="schedule-teaser-row"><div class="schedule-teaser-row-when"><span class="schedule-teaser-row-day${today?' is-today':''}">${esc(rel)}</span><span class="schedule-teaser-row-time">${esc(start)}</span></div><div class="schedule-teaser-row-what"><span class="schedule-teaser-row-name">${esc(pl.name)}</span>${pl.level?`<span class="schedule-teaser-level">${esc(pl.level)}</span>`:''}</div></div>`;
+    }).join('');
+    el.innerHTML=cards+`<div class="schedule-teaser-rows">${rowsHtml}</div>`;
     dataReady=true;
     maybeReveal();
   }catch(err){
@@ -1298,6 +1309,24 @@ async function loadScheduleTeaser(){
   }
 }
 if(document.getElementById('scheduleTeaserCards'))loadScheduleTeaser();
+// On mobile "Nästa pass" sits right under the first marquee, before Våra pass. The same element is
+// moved (never copied), and goes back to its desktop spot after Våra pass when the screen widens.
+(function(){
+  const sec=document.getElementById('scheduleTeaser');
+  const classes=document.getElementById('classes');
+  if(!sec||!classes)return;
+  const marquee=classes.previousElementSibling&&classes.previousElementSibling.classList.contains('marquee')?classes.previousElementSibling:null;
+  if(!marquee)return;
+  const home=document.createComment('scheduleTeaser desktop position');
+  sec.parentNode.insertBefore(home,sec);
+  const mq=window.matchMedia('(max-width:768px)');
+  function place(){
+    if(mq.matches){ if(marquee.nextElementSibling!==sec)marquee.after(sec); }
+    else if(home.nextSibling!==sec){ home.after(sec); }
+  }
+  place();
+  mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);
+})();
 
 async function loadNews(){
   const newsGrid=document.getElementById('news-grid');
