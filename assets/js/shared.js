@@ -1350,11 +1350,11 @@ async function loadSchedule(){
     document.getElementById('schedule-content').innerHTML='<p style="color:var(--muted);font-size:13px;padding:20px 0">Kunde inte ladda schemat. Kontrollera din internetanslutning och försök igen.</p>';
   }
 }
-// Phones start in "Dag för dag" on a new visit; desktop keeps the week view.
+// Every visit starts in "Veckoöversikt", on phones too.
 // Whatever the visitor picks is kept for the rest of the visit (sessionStorage).
 if(document.getElementById('schedule-tabs')){
   let v=null;try{v=sessionStorage.getItem('mg-sched-view');}catch(e){}
-  if(v!=='week'&&v!=='day')v=(window.matchMedia&&window.matchMedia('(max-width:768px)').matches)?'day':'week';
+  if(v!=='week'&&v!=='day')v='week';
   scheduleView=v;
   const vw=document.getElementById('view-week'),vd=document.getElementById('view-day');
   if(vw)vw.classList.toggle('active',v==='week');if(vd)vd.classList.toggle('active',v==='day');
