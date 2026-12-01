@@ -1561,3 +1561,21 @@ button{cursor:pointer;font-family:var(--sans)}
 /* ── Closed days (a "Stängt" row in the sheet, e.g. Christmas break) ── */
 .week-slot.is-closed,.schedule-card.is-closed{border-style:dashed;border-color:rgba(116,194,188,.25);background:transparent;box-shadow:none}
 .week-slot.is-closed .week-slot-name,.schedule-card.is-closed h3{color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* ── NYHETER: same teal glows as Våra pass (nyheter.html and the homepage teaser) ──
+   The homepage teaser keeps its centre glows at 10% / 90% so it still mirrors Instagram
+   across the hairline; the side glows are added on top. */
+.news-section{background:radial-gradient(circle 360px at 50% 150px,rgba(116,194,188,.22),transparent 70%),radial-gradient(circle 420px at 8% 22%,rgba(116,194,188,.16),transparent 70%),radial-gradient(circle 460px at 94% 40%,rgba(116,194,188,.15),transparent 70%),radial-gradient(circle 420px at 6% 60%,rgba(116,194,188,.14),transparent 70%),radial-gradient(circle 460px at 92% 80%,rgba(116,194,188,.15),transparent 70%),radial-gradient(ellipse 120% 40% at 50% 100%,rgba(116,194,188,.16),transparent 70%),var(--bg);border-top:1px solid rgba(116,194,188,.18)}
+.news-teaser{background:radial-gradient(circle 320px at 50% 10%,rgba(116,194,188,.14),transparent 70%),radial-gradient(circle 320px at 50% 90%,rgba(116,194,188,.14),transparent 70%),radial-gradient(circle 380px at 6% 60%,rgba(116,194,188,.13),transparent 70%),radial-gradient(circle 380px at 94% 35%,rgba(116,194,188,.13),transparent 70%),var(--bg)}
+
+/* ── COACHER: a teal glow behind each profile photo, like the Våra pass cards.
+   The photo in front glows strongest; the wrap gets room so the glow isn't clipped. ── */
+.coach3d-wrap{padding:50px 0}
+.coach3d-card{box-shadow:0 0 0 1px rgba(116,194,188,.14),0 24px 60px -28px rgba(116,194,188,.25);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease,border-color .3s,box-shadow .4s ease}
+.coach3d-card.active{box-shadow:0 0 0 1px rgba(116,194,188,.3),0 0 60px -10px rgba(116,194,188,.4),0 30px 70px -30px rgba(116,194,188,.45)}
+.coach3d-stage::before{content:'';position:absolute;left:50%;top:50%;width:calc(var(--card-w) * 1.9);height:calc(var(--card-h) * 1.2);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(116,194,188,.2),transparent);pointer-events:none;z-index:0}
+.coach3d-thumb.active{box-shadow:0 0 16px rgba(116,194,188,.45)}
+@media(max-width:767px){
+  .coach3d-wrap{padding:36px 0}
+  .coach3d-card.active{box-shadow:0 0 0 1px rgba(116,194,188,.3),0 0 40px -8px rgba(116,194,188,.4),0 20px 50px -24px rgba(116,194,188,.4)}
+}
