@@ -105,7 +105,7 @@ try{(function(){
   // one currently shown, so the popup, prefilled SMS and campaign tag follow whichever is on screen.
   let activeOffer=null, allOffers=[], offerIdx=0, offerTimer=null;
   function fetchActiveOffer(){
-    const q=encodeURIComponent('*[_type=="offer"&&(!defined(startDate)||startDate<=now())&&(!defined(endDate)||endDate>=now())]|order(_createdAt desc){bannerText,detailText,bannerText_en,detailText_en,"imageUrl":mainImage.asset->url,"imageAlt":mainImage.alt}');
+    const q=encodeURIComponent('*[_type=="offer"&&(!defined(startDate)||startDate<=now())&&(!defined(endDate)||endDate>=now())]|order(_createdAt desc){bannerText,detailText,bannerText_en,detailText_en,shortTitle,shortTitle_en,"imageUrl":mainImage.asset->url,"imageAlt":mainImage.alt}');
     return fetch('https://'+SANITY_PROJECT_ID+'.apicdn.sanity.io/v2024-01-01/data/query/'+SANITY_DATASET+'?query='+q)
       .then(r=>r.json())
       .then(d=>{
@@ -134,6 +134,13 @@ try{(function(){
   // English visitors get the _en fields when the gym has filled them in, else the Swedish text.
   function offerTitle(){ return (lang()==='en'&&activeOffer.bannerText_en)||activeOffer.bannerText; }
   function offerDetail(){ return (lang()==='en'&&activeOffer.detailText_en)||activeOffer.detailText||offerTitle(); }
+  // Short banner line: the optional "Kort titel" (shortTitle / shortTitle_en) when the gym has
+  // written one, otherwise the existing banner text. The full title and conditions always show
+  // in the popup that opens on click.
+  function offerShort(){
+    const o=activeOffer, en=lang()==='en';
+    return (en&&o.shortTitle_en)||(en&&o.bannerText_en)||o.shortTitle||o.bannerText;
+  }
   // Re-render the banner when the visitor switches language.
   new MutationObserver(()=>{ if(activeOffer)renderOfferBanner(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   function mergeTranslationOverrides(map){
@@ -205,7 +212,7 @@ try{(function(){
   function offerBannerHtml(){
     const n=allOffers.length;
     const count=n>1?'<span class="offer-banner-count" aria-label="'+(lang()==='en'?'Offer ':'Erbjudande ')+(offerIdx+1)+' / '+n+'">'+allOffers.map((o,i)=>'<i'+(i===offerIdx?' class="on"':'')+'></i>').join('')+'</span>':'';
-    return '<span class="offer-banner-icon">\u2728</span><span class="offer-banner-text">'+esc(offerTitle())+'</span><span class="offer-banner-arrow">'+(lang()==='en'?'Read more':'Läs mer')+' &rarr;</span>'+count;
+    return '<span class="offer-banner-text">'+esc(offerShort())+'</span><span class="offer-banner-arrow" aria-hidden="true">&rarr;</span>'+count;
   }
   // With several offers, size the banner for the tallest one so the page never jumps when it rotates.
   function lockOfferBannerHeight(el){
@@ -236,6 +243,8 @@ try{(function(){
       window.addEventListener('resize',syncOfferBannerHeight);
     }
     el.innerHTML=offerBannerHtml();
+    el.setAttribute('aria-label',offerShort()+(lang()==='en'?'. Show the full offer':'. Visa hela erbjudandet'));
+    el.title=offerTitle();
     lockOfferBannerHeight(el);
     syncOfferBannerHeight();
     window.addEventListener('load',syncOfferBannerHeight);

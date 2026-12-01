@@ -57,28 +57,31 @@ button{cursor:pointer;font-family:var(--sans)}
 .modal-privacy a:hover,.form-privacy a:hover,.footer-privacy a:hover{color:var(--teal)}
 .footer-privacy{font-size:11px;margin-top:6px}
 .build-banner{position:relative;z-index:101;background:#1a1a1a;color:rgba(255,255,255,.72);text-align:center;padding:8px 20px;font-size:11px;letter-spacing:.03em;line-height:1.6;font-family:var(--sans);border-bottom:1px solid rgba(255,255,255,.08)}
-.offer-banner{position:relative;z-index:102;background:#0a0a0a;color:#fff;text-align:center;padding:12px 20px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;overflow:hidden;transition:background-color .2s ease}
-.offer-banner:hover,.offer-banner:focus-visible{background:#1a1a1a}
+/* ── Offer banner: near-black smoked glass with a quiet teal glow from the left
+   (weaker than the membership card), white text, one arrow, whole bar clickable.
+   One line on wide screens, up to two on phones; the full offer opens on click. ── */
+.offer-banner{position:relative;z-index:102;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 52px;cursor:pointer;color:#fff;font-family:var(--sans);font-size:14px;font-weight:500;line-height:1.35;letter-spacing:.01em;text-align:center;background:radial-gradient(ellipse 42% 160% at 0% 50%,rgba(116,194,188,.16),transparent 70%),linear-gradient(90deg,rgba(116,194,188,.05),transparent 40%),rgba(10,10,8,.86);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(240,237,230,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:background-color .2s ease}
+.offer-banner:hover{background-color:rgba(20,22,20,.9)}
 .offer-banner:focus-visible{outline:2px solid var(--teal,#74C1BB);outline-offset:-3px}
-.offer-banner-icon{font-size:13px;animation:offerPulse 1.8s ease-in-out infinite}
-.offer-banner-text{position:relative}
-.offer-banner-arrow{font-weight:800;color:var(--teal,#74C1BB);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;transition:transform .2s ease}
-.offer-banner:hover .offer-banner-arrow{transform:translateX(4px)}
-@keyframes offerPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
-.offer-banner::before{content:'';position:absolute;top:0;left:-150%;width:60%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.09),transparent);animation:offerSheen 3.5s ease-in-out infinite}
-@keyframes offerSheen{0%{left:-60%}100%{left:130%}}
-@media(prefers-reduced-motion:reduce){.offer-banner-icon,.offer-banner::before{animation:none}}
+.offer-banner-text{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden;overflow-wrap:anywhere}
+.offer-banner-arrow{flex:none;font-size:15px;line-height:1;color:#fff;transition:transform .2s ease}
+.offer-banner:hover .offer-banner-arrow,.offer-banner:focus-visible .offer-banner-arrow{transform:translateX(3px)}
 .offer-banner>span{transition:opacity .25s ease}
 .offer-banner.is-switching>span{opacity:0}
-.offer-banner-count{display:inline-flex;gap:5px;align-items:center}
-.offer-banner-count i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .25s}
+.offer-banner-count{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:inline-flex;gap:5px;align-items:center}
+.offer-banner-count i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .25s}
 .offer-banner-count i.on{background:var(--teal,#74C1BB)}
+@media(max-width:768px){
+  .offer-banner{justify-content:flex-start;text-align:left;padding:9px 40px 9px 16px;font-size:13px;min-height:42px}
+  .offer-banner-text{-webkit-line-clamp:2;line-clamp:2}
+  .offer-banner-count{right:14px;flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.offer-banner>span,.offer-banner-arrow{transition:none}}
 .offer-modal-overlay.no-anim,.offer-modal-overlay.no-anim .offer-modal{transition:none}
 .offer-modal-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .offer-modal-nav button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(116,194,188,.35);background:transparent;color:var(--teal,#74C1BB);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .offer-modal-nav button:hover{background:rgba(116,194,188,.1)}
 .offer-modal:not(:has(.offer-modal-image)) .offer-modal-nav{padding-right:46px}
-@media(max-width:480px){.offer-banner{font-size:11px;padding:11px 14px;letter-spacing:.02em}.offer-banner-arrow{font-size:10px}}
 .build-banner strong,.build-banner a{color:rgba(255,255,255,.92);font-weight:600}
 .build-banner a{text-decoration:underline;text-underline-offset:2px}
 .build-banner-features{display:block;color:rgba(255,255,255,.45);font-size:10px;letter-spacing:.02em;margin-top:2px}
@@ -1404,14 +1407,6 @@ button{cursor:pointer;font-family:var(--sans)}
 .modal-note,.modal-privacy{color:rgba(240,237,230,.55)}
 .modal-privacy a{color:rgba(240,237,230,.7)}
 @media(max-width:768px){
-  /* Promo banner: offer and link in at most two compact lines */
-  .offer-banner{display:block;text-align:left;padding:9px 40px 9px 16px;font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;line-height:1.4}
-  .offer-banner-icon{display:none}
-  .offer-banner-text{display:inline}
-  .offer-banner-arrow{display:inline;margin-left:6px;font-size:12px;text-decoration:none}
-  .offer-banner-arrow::before{content:'· ';color:rgba(255,255,255,.4)}
-  .offer-banner-count{position:absolute;right:14px;top:50%;transform:translateY(-50%);flex-direction:column;gap:4px}
-  .offer-banner-count i{width:5px;height:5px}
   /* Hero: shorter copy, corporate link lives in the menu (Företag) */
   .hero-corp-link{display:none}
   .hero-content{padding-bottom:clamp(28px,11svh,104px)}

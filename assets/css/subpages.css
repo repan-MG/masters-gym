@@ -85,7 +85,7 @@
 .sp-pt .sp-jump a{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--text);text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(116,194,188,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,background .2s}
 .sp-pt .sp-jump a:hover,.sp-pt .sp-jump a:focus-visible{border-color:var(--teal);background:rgba(116,194,188,.12)}
 .sp-pt .sp-jump a::after{content:'↓';font-size:12px;color:var(--teal)}
-.sp-pt [id="thamer"],.sp-pt [id="tanja"]{scroll-margin-top:calc(var(--banner-h,0px) + 92px)}
+.sp-pt [id="thamer"],.sp-pt [id="tanja"]{scroll-margin-top:92px}
 
 /* ── 7. NYHETER ── one frame per card, photo uses the full card width */
 .sp-nyheter .news-section{padding-top:24px!important}
@@ -124,4 +124,4 @@
 /* Portrait and landscape photos fill the same 4:3 frame (cover + focal point) */
 .sp-nyheter .news-card-media{position:relative;overflow:hidden}
 .sp-nyheter .news-card-media .news-card-img{position:absolute;inset:0}
-@media(min-width:900px){.sp-pt [id="thamer"],.sp-pt [id="tanja"]{scroll-margin-top:calc(var(--banner-h,0px) + 262px)}}
+@media(min-width:900px){.sp-pt [id="thamer"],.sp-pt [id="tanja"]{scroll-margin-top:262px}}
