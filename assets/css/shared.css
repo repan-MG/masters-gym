@@ -1489,3 +1489,13 @@ button{cursor:pointer;font-family:var(--sans)}
 .gymbot{transition:opacity .3s ease,transform .3s ease,visibility 0s linear 0s}
 .gymbot.gymbot--hero-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
 @media(prefers-reduced-motion:reduce){.gymbot,.gymbot.gymbot--hero-hidden{transition:none;transform:none}}
+
+/* Language switch near the top of the hamburger menu ("Svenska / English"). */
+.mobile-lang{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;margin:0 0 22px;padding:4px;border:1px solid rgba(116,194,188,.3);border-radius:999px;background:rgba(255,255,255,.03);opacity:0;transform:translateY(-6px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.mobile-menu.active .mobile-lang{opacity:1;transform:none;transition-delay:.16s}
+.mobile-lang-opt{appearance:none;border:0;background:transparent;color:rgba(240,237,230,.6);font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px;transition:background .2s ease,color .2s ease}
+.mobile-lang-opt.is-active{background:var(--teal);color:#080808}
+.mobile-lang-opt:not(.is-active):hover{color:var(--text)}
+.mobile-lang-opt:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.mobile-lang-sep{color:rgba(240,237,230,.3);font-size:12px}
+@media(prefers-reduced-motion:reduce){.mobile-lang{transition-duration:.01ms!important;transition-delay:0s!important}}

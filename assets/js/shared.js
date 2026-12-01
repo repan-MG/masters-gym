@@ -654,6 +654,8 @@ try{(function(){
     });
   }
   syncLangToggle();
+  // Keep the quick-help label and menu in step when the language is switched elsewhere (e.g. the hamburger menu).
+  new MutationObserver(()=>{ syncLangToggle(); if(!root.classList.contains('open'))renderMenu(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
   renderMenu();
 })();}catch(err){console.error('Gymbot widget failed to init, rest of page unaffected:',err);}
@@ -1539,6 +1541,25 @@ try{
     if(cards.length>1)startAutoplay();
   }
 }catch(err){console.error('Dropin carousel failed to initialize, rest of page unaffected:',err);}
+
+// Language switch at the top of the hamburger menu: "Svenska / English". It reuses toggleLang(),
+// so the choice is saved the same way, and it follows the <html lang> attribute so it stays right
+// whichever control (menu, quick help, bubble) switched the language.
+try{(function(){
+  const opts=document.querySelectorAll('.mobile-lang-opt');
+  if(!opts.length)return;
+  function sync(){
+    const cur=document.documentElement.lang==='en'?'en':'sv';
+    opts.forEach(b=>{const on=b.dataset.lang===cur;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  }
+  opts.forEach(b=>b.addEventListener('click',()=>{
+    const cur=document.documentElement.lang==='en'?'en':'sv';
+    if(b.dataset.lang!==cur&&typeof toggleLang==='function')toggleLang();
+    sync();
+  }));
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  sync();
+})();}catch(err){console.error('Menu language switch failed to init:',err);}
 
 function toggleLang(){
   currentLang=currentLang==='sv'?'en':'sv';
