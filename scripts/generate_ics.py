@@ -15,6 +15,7 @@ Run automatically: see the workflow in .github/workflows/
 """
 
 import csv
+import re
 import hashlib
 import io
 import os
@@ -105,11 +106,24 @@ def normalize_time(value):
 # TRUE/FALSE columns. Matching is on word fragments of the folded name, so
 # small typos ('Nybörjarpas', 'lunch pass') still land right. Mirrors
 # derivedCats() in assets/js/shared.js; change both together.
-def derive_categories(name):
+def derive_categories(name, level=''):
     n = fold(name)
     cats = set()
     if 'barn' in n or 'junior' in n:
         return {'barn & junior'}
+    # The level text decides first; the name only when the level says nothing.
+    lv = fold(level or '')
+    by_level = set()
+    if 'alla' in lv:
+        by_level.add('alla nivåer')
+    if re.search(r'niva\s*1', lv) or 'nyborjar' in lv:
+        by_level.add('nybörjare')
+    if re.search(r'niva[^a-z]*2', lv):
+        by_level.update({'nybörjare', 'fortsättning'})
+    if 'avancera' in lv or 'fortsattning' in lv:
+        by_level.add('fortsättning')
+    if by_level:
+        return by_level
     if 'nyborjar' in n:
         cats.add('nybörjare')
     if 'fortsattning' in n or 'teknik' in n:
@@ -138,8 +152,8 @@ def is_cancelled(status_value):
 
 
 # Filled by parse_csv: date ranges from rows whose Pass is "Stängt". They close
-# the ordinary (undated) schedule on those dates; rows with their own dates
-# still run. Mirrors closuresFrom()/showsOn() in assets/js/shared.js.
+# the schedule on those dates; rows whose own dates sit entirely inside the
+# closure still run. Mirrors closuresFrom()/showsOn() in assets/js/shared.js.
 CLOSURES = []
 
 
@@ -147,8 +161,14 @@ def is_closure_name(name):
     return name.strip().lower().strip('.!') in ('stängt', 'stangt')
 
 
-def closed_on(d):
-    return any(c['start'] <= d <= c['end'] for c in CLOSURES)
+def closed_on(d, row=None):
+    """True if a closure covers d, unless the row's own dates sit entirely
+    inside that closure (a special class made for the break)."""
+    vf, vt = (row or {}).get('valid_from'), (row or {}).get('valid_to')
+    for c in CLOSURES:
+        if c['start'] <= d <= c['end'] and not (vf and vt and c['start'] <= vf and vt <= c['end']):
+            return True
+    return False
 
 
 def parse_csv(raw):
@@ -221,7 +241,7 @@ def parse_csv(raw):
         if has_category_columns:
             cats = {norm(c): is_true(get(c)) for c in CATEGORY_COLUMNS if norm(c) in idx}
         else:
-            derived = derive_categories(name)
+            derived = derive_categories(name, get(COL_LEVEL))
             cats = {norm(c): norm(c) in derived for c in CATEGORY_COLUMNS}
         if not any(cats.values()):
             uncategorised.append(f'{day} {start} {name}')
@@ -462,7 +482,7 @@ def compute_exdates(row, anchor, periods, exceptions_by_date):
             e['pass'].strip().lower() == name_lower and is_cancelled(e['typ'])
             for e in exceptions_by_date.get(d, [])
         )
-        closed = not (row.get('valid_from') or row.get('valid_to')) and closed_on(d)
+        closed = closed_on(d, row)
         if in_period or cancelled or closed:
             excl.append(d)
         d += timedelta(days=7)

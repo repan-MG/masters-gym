@@ -935,9 +935,20 @@ function normalizeTime(v){
   return m?m[1].padStart(2,'0')+':'+m[2].padStart(2,'0'):t;
 }
 const CAT_COLUMN_NAMES=['nybörjare','fortsättning','barn & junior','alla nivåer','öppna pass'];
-function derivedCats(name){
+// The level text decides first (Alla nivåer / Nivå 1 / Nivå 2 / Avancerade),
+// since spring 2027 names like "Teknik & Mitts" run at every level. Only when
+// the level says nothing does the class name decide, as before.
+// Mirrors derive_categories() in scripts/generate_ics.py; change both together.
+function derivedCats(name,level){
   const n=foldText(name);
   if(n.includes('barn')||n.includes('junior'))return ['Barn & Junior'];
+  const l=foldText(level||'');
+  const byLevel=new Set();
+  if(l.includes('alla'))byLevel.add('Alla nivåer');
+  if(/niva\s*1/.test(l)||l.includes('nyborjar'))byLevel.add('Nybörjare');
+  if(/niva[^a-z]*2/.test(l)){byLevel.add('Nybörjare');byLevel.add('Fortsättning');}
+  if(l.includes('avancera')||l.includes('fortsattning'))byLevel.add('Fortsättning');
+  if(byLevel.size)return [...byLevel];
   const c=new Set();
   if(n.includes('nyborjar'))c.add('Nybörjare');
   if(n.includes('fortsattning')||n.includes('teknik'))c.add('Fortsättning');
@@ -951,7 +962,7 @@ function withDerivedCats(r){
   // Older sheets ticked categories by hand; if those columns exist they win.
   const hasCols=Object.keys(r).some(k=>CAT_COLUMN_NAMES.includes(k.replace(/\s+/g,' ').trim().toLowerCase()));
   if(hasCols)return r;
-  const cats=derivedCats(r.Pass);
+  const cats=derivedCats(r.Pass,r['Nivå']||r['Niva']||'');
   const out=Object.assign({},r);
   ['Nybörjare','Fortsättning','Barn & Junior','Alla nivåer'].forEach(k=>{out[k]=cats.includes(k)?'TRUE':'FALSE';});
   return out;
@@ -1015,8 +1026,8 @@ function inDateRange(r,iso){
   return true;
 }
 // A row whose Pass is "Stängt" closes the ordinary schedule (rows without
-// dates) for its Gäller från–till dates, e.g. Christmas or summer break.
-// Rows with their own dates are deliberate special classes and still show.
+// for its Gäller från–till dates, e.g. Christmas or summer break. Rows whose
+// own dates fall entirely inside the closure are special classes and still show.
 // Its Nivå text, if any, is shown to visitors as the reason.
 // Mirrors closures in scripts/generate_ics.py; change both together.
 function isClosureRow(r){
@@ -1030,9 +1041,13 @@ function closuresFrom(rawRows){
   }).filter(c=>c.from);
 }
 function closureOn(closures,iso){return closures.find(c=>c.from<=iso&&iso<=c.to)||null;}
+// A row runs during a closure only if all its dates sit inside that closure,
+// i.e. it is a special class made for the break (e.g. 23 Dec lunch).
+function insideClosure(r,c){const {from,to}=rowRange(r);return !!(from&&to&&c.from<=from&&to<=c.to);}
 function showsOn(r,iso,closures){
   if(!isActiveRow(r,iso))return false;
-  if(!isDatedRow(r)&&closureOn(closures,iso))return false;
+  const c=closureOn(closures,iso);
+  if(c&&!insideClosure(r,c))return false;
   return true;
 }
 function isActiveRow(r,iso){
@@ -1237,9 +1252,9 @@ async function loadSchedule(){
     }).map(normalizeScheduleRow);
     // Weekdays that normally have classes but fall inside a closure this week.
     const closedDays={};
-    rawRows.filter(r=>!isClosureRow(r)&&!isDatedRow(r)).forEach(r=>{
+    rawRows.filter(r=>!isClosureRow(r)).forEach(r=>{
       const day=normalizeDay(r.Dag);const iso=occursOn(r);if(!iso)return;
-      const c=closureOn(closures,iso);if(c)closedDays[day]={label:c.label,iso};
+      if(!isActiveRow(r,iso))return;const c=closureOn(closures,iso);if(c&&!insideClosure(r,c))closedDays[day]={label:c.label,iso};
     });
 
     const [periodRows,tempClassRows,exceptionRows]=await Promise.all([
