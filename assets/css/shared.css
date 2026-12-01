@@ -1698,3 +1698,23 @@ button{cursor:pointer;font-family:var(--sans)}
   .img-band-label{margin-bottom:12px}
   .img-band-years{margin-top:10px}
 }
+
+/* ── VÄRDERINGAR + OM MASTERS GYM (startsidan): tighter vertical rhythm so visitors reach the
+   memberships sooner; photos keep their room, value text a little easier to read. ── */
+.values-body{padding:56px 40px 72px}
+.values-composition{gap:36px}
+.values-item h3{margin-bottom:8px}
+.values-item p{color:rgba(240,237,230,.74);line-height:1.7}
+.about{padding:80px 40px 88px}
+.about-container{gap:64px}
+.about-tagline{margin-bottom:22px}
+.about p{color:rgba(240,237,230,.74)}
+.about-stats{margin-top:28px}
+@media(max-width:768px){
+  .values-hero{min-height:60svh}
+  .values-body{padding:44px 20px 56px!important}
+  .values-composition{gap:24px}
+  .about{padding-top:56px!important;padding-bottom:64px!important}
+  .about-container{gap:28px}
+  .about p{line-height:1.75}
+}
