@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "id": "18131093957514652",
+      "img": "feeds/instagram/18131093957514652.jpg",
+      "url": "https://www.instagram.com/p/DgZk79tNyR-/",
+      "type": "IMAGE",
+      "caption": "Jul- och mellandagsschema på Masters Gym Under jul och nyår har vi ett anpassat träningsschema. 1- Måndag 21 december: Träning enligt ordin…",
+      "timestamp": "2026-12-01T09:00:15+0000"
+    },
+    {
       "id": "18156439876547509",
       "img": "feeds/instagram/18156439876547509.jpg",
       "url": "https://www.instagram.com/reel/DgVkjwYhVyt/",
@@ -55,14 +63,6 @@
       "type": "VIDEO",
       "caption": "Idag vi delar med oss en kort presentation av en av vår fighters & tränare på masters gym. Dante har tränat kickboxning & thaiboxning i fyr…",
       "timestamp": "2026-10-13T12:40:15+0000"
-    },
-    {
-      "id": "18127505908843727",
-      "img": "feeds/instagram/18127505908843727.jpg",
-      "url": "https://www.instagram.com/p/DeRBcIDjaWQ/",
-      "type": "CAROUSEL_ALBUM",
-      "caption": "Lång text men värt att läsa!! Lucas resa – från 155 till 95 kg. En resa som fortfarande fortsätter! Lucas är 22 år och ett bra exempel på v…",
-      "timestamp": "2026-10-09T07:56:11+0000"
     }
   ]
 }
