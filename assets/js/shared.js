@@ -79,6 +79,7 @@ document.querySelectorAll('.finder-btn:not(.finder-btn-route)').forEach(btn=>{
   });
 });
 document.querySelectorAll('.open-modal').forEach(b=>b.addEventListener('click',()=>openModal(b)));
+if(location.hash==='#boka'&&modal)openModal();
 
 // ── GYMBOT: sticky quick-help widget ──
 // Set to true and add schedule-fallback.jpg (or .pdf, adjust the src below) to show
