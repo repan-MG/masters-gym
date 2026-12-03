@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "id": "18352415101283233",
+      "img": "feeds/instagram/18352415101283233.jpg",
+      "url": "https://www.instagram.com/reel/DgcV32YNx9u/",
+      "type": "VIDEO",
+      "caption": "KIDSTRÄNING - prova på gratis V 3.4. Kom och testa ett barnpass hos oss på Masters Gym på Kungsholmen! Våra pass är för barn mellan 6 och 1…",
+      "timestamp": "2026-12-02T10:33:53+0000"
+    },
+    {
       "id": "18131093957514652",
       "img": "feeds/instagram/18131093957514652.jpg",
       "url": "https://www.instagram.com/p/DgZk79tNyR-/",
@@ -55,14 +63,6 @@
       "type": "IMAGE",
       "caption": "Idag presenterar vi en ny tränare på Masters Gym – Natalia, fighter, konstnär & yogainstruktör Natalia har varit en del av Masters Gym i tv…",
       "timestamp": "2026-10-14T09:12:30+0000"
-    },
-    {
-      "id": "18079567988536848",
-      "img": "feeds/instagram/18079567988536848.jpg",
-      "url": "https://www.instagram.com/reel/DebzfGiNHpm/",
-      "type": "VIDEO",
-      "caption": "Idag vi delar med oss en kort presentation av en av vår fighters & tränare på masters gym. Dante har tränat kickboxning & thaiboxning i fyr…",
-      "timestamp": "2026-10-13T12:40:15+0000"
     }
   ]
 }
