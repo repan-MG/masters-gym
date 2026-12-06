@@ -125,3 +125,12 @@
 .sp-nyheter .news-card-media{position:relative;overflow:hidden}
 .sp-nyheter .news-card-media .news-card-img{position:absolute;inset:0}
 @media(min-width:900px){.sp-pt [id="thamer"],.sp-pt [id="tanja"]{scroll-margin-top:262px}}
+/* Våra pass: Så börjar du */
+.vp-start{max-width:640px;margin:0 auto 64px;padding:28px 24px;border:1px solid rgba(116,194,188,.25);border-radius:var(--radius-lg);background:rgba(116,194,188,.04);text-align:left}
+.vp-steps{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:16px}
+.vp-step{display:flex;gap:14px;align-items:flex-start}
+.vp-step p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+.vp-step strong{color:var(--text);font-weight:600}
+.vp-step-num{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;font-weight:900;font-size:15px;color:var(--text)}
+.vp-start .timeline-cta{width:100%}
+@media(max-width:600px){.vp-start{margin-bottom:48px;padding:22px 18px}}
