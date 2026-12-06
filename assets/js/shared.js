@@ -2,6 +2,29 @@ const navbar=document.getElementById('navbar');
 window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
 const hamburger=document.getElementById('hamburger');
 const mobileMenu=document.getElementById('mobile-menu');
+// ── NEWS IMAGES: never crop away what matters ──
+// The frame follows the photo's own shape on mobile (between 4:5 and 16:9).
+// A photo that still doesn't fit is shown whole over a blurred copy of itself,
+// so schedules keep every day and portraits keep the face.
+var mgFitMediaList=[];
+function mgFitMedia(img){
+  if(!img||img.classList.contains('news-card-img-fallback')||img.classList.contains('nt-fallback'))return;
+  var frame=img.parentElement;
+  function run(){
+    if(!img.naturalWidth)return;
+    var r=img.naturalWidth/img.naturalHeight;
+    var mobile=window.matchMedia('(max-width:768px)').matches;
+    frame.style.aspectRatio='';
+    var fr=mobile?Math.min(16/9,Math.max(4/5,r)):(frame.offsetWidth/frame.offsetHeight||4/3);
+    if(mobile)frame.style.aspectRatio=String(fr);
+    if(Math.abs(r-fr)/fr>0.04){frame.classList.add('media-contain');frame.style.setProperty('--media-img','url("'+img.currentSrc.replace(/"/g,'%22')+'")');}
+    else frame.classList.remove('media-contain');
+  }
+  mgFitMediaList.push(run);
+  if(img.complete)run();else img.addEventListener('load',run);
+}
+window.matchMedia('(max-width:768px)').addEventListener('change',function(){mgFitMediaList.forEach(function(f){f();});});
+
 function closeMobile(){hamburger.classList.remove('open');mobileMenu.classList.remove('active');document.body.style.overflow='';}
 hamburger.addEventListener('click',()=>{hamburger.classList.toggle('open');mobileMenu.classList.toggle('active');document.body.style.overflow=mobileMenu.classList.contains('active')?'hidden':''});
 document.getElementById('mobile-close').addEventListener('click',closeMobile);
@@ -1531,6 +1554,7 @@ async function loadNews(){
         </div>
       </div>`;
     }).join('');
+    newsGrid.querySelectorAll('.news-card-img').forEach(mgFitMedia);
     newsGrid.querySelectorAll('.news-interest-form').forEach(f=>{
       f.addEventListener('submit',e=>submitNewsForm(e,f.id,f.dataset.title||''));
     });
@@ -2726,6 +2750,7 @@ initMobileCarousel('membershipsSecondary','membershipsSecondaryDots','.membershi
     }
     grid.className = 'nt-grid nt-count-' + rows.length;
     grid.innerHTML = html;
+    grid.querySelectorAll('.nt-main-media img').forEach(mgFitMedia);
   }).catch(function(){ msg('Kunde inte ladda nyheter.', 'Could not load the news.'); });
 })();
 

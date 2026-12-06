@@ -1719,3 +1719,7 @@ button{cursor:pointer;font-family:var(--sans)}
   .about p{line-height:1.75}
 }
 .faq-a a.kw-inline{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+/* News images: show the whole photo over a blurred copy when its shape doesn't fit the frame */
+.media-contain{position:relative;overflow:hidden}
+.media-contain::before{content:"";position:absolute;inset:-24px;background:var(--media-img) center/cover;filter:blur(20px) brightness(.45) saturate(.8);z-index:0}
+.media-contain>img{object-fit:contain!important;z-index:1}
