@@ -134,3 +134,51 @@
 .vp-step-num{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;font-weight:900;font-size:15px;color:var(--text)}
 .vp-start .timeline-cta{width:100%}
 @media(max-width:600px){.vp-start{margin-bottom:48px;padding:22px 18px}}
+/* Sökordssidor: thaiboxning-stockholm / kickboxning-stockholm */
+.sp-kw .kw-container{max-width:1100px;margin:0 auto;padding:0 40px}
+.sp-kw .kw-narrow{max-width:720px}
+.sp-kw .kw-hero{padding:56px 0 40px;text-align:center;background:radial-gradient(circle 360px at 50% 12%,rgba(116,194,188,.16),transparent 70%),var(--bg)}
+.sp-kw .kw-hero .sp-back{display:flex;justify-content:center;width:max-content;margin-left:auto;margin-right:auto}
+.sp-kw .kw-title{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(46px,7vw,96px);letter-spacing:.03em;line-height:.95;text-transform:uppercase;margin:0 0 22px}
+.sp-kw .kw-lead{max-width:640px;margin:0 auto 30px;font-size:17px;line-height:1.65;color:var(--muted);font-weight:300}
+.sp-kw .kw-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.sp-kw .kw-actions .timeline-cta,.sp-kw .kw-cta .timeline-cta{margin:0}
+.sp-kw .kw-chips{list-style:none;padding:0;margin:0 0 40px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sp-kw .kw-chips li{padding:6px 14px;border-radius:var(--radius-pill);border:1px solid rgba(116,194,188,.4);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.sp-kw .kw-hero-img{width:100%;max-height:520px;object-fit:cover;border-radius:var(--radius-lg);border:1px solid rgba(116,194,188,.25);filter:grayscale(20%) sepia(6%) contrast(1.05);display:block}
+.sp-kw .kw-about,.sp-kw .kw-levels-sec{padding:72px 0}
+.sp-kw .kw-h2{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(36px,4.6vw,60px);letter-spacing:.03em;line-height:.95;text-transform:uppercase;margin:0 0 22px}
+.sp-kw .kw-p{font-size:16px;line-height:1.7;color:var(--muted);font-weight:300;margin:0 0 16px}
+.sp-kw .kw-checks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.sp-kw .kw-checks li{position:relative;padding-left:26px;font-size:15px;color:var(--text)}
+.sp-kw .kw-checks li::before{content:"✓";position:absolute;left:0;color:var(--teal)}
+.sp-kw .kw-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sp-kw .kw-level{display:flex;flex-direction:column;border-radius:var(--radius-lg);border:1px solid rgba(116,194,188,.25);background:var(--card,#111110);overflow:hidden;color:var(--text);text-decoration:none;box-shadow:var(--shadow-card);transition:transform .25s,box-shadow .25s}
+.sp-kw .kw-level:hover{transform:translateY(-3px);box-shadow:var(--shadow-card-hover)}
+.sp-kw .kw-level img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(20%) sepia(6%) contrast(1.05)}
+.sp-kw .kw-level-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sp-kw .kw-level .timeline-badge{align-self:flex-start}
+.sp-kw .kw-level h3{font-family:var(--display);font-style:italic;font-weight:900;font-size:30px;letter-spacing:.03em;text-transform:uppercase;margin:0}
+.sp-kw .kw-level p{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.sp-kw .kw-more{margin-top:auto;padding-top:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.sp-kw .kw-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;text-align:center}
+.sp-kw .kw-stats div{padding:22px 12px;border-radius:var(--radius-md);border:1px solid rgba(116,194,188,.25);display:flex;flex-direction:column;gap:6px}
+.sp-kw .kw-stats strong{font-family:var(--display);font-style:italic;font-weight:900;font-size:38px;letter-spacing:.03em}
+.sp-kw .kw-stats span{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.sp-kw .kw-also{margin:32px 0 0;font-size:15px;line-height:1.6;color:var(--muted);text-align:center}
+.sp-kw .kw-also a,.faq-a a.kw-inline{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.sp-kw .kw-cta{padding:90px 0 100px;text-align:center;background:radial-gradient(circle 300px at 50% 30%,rgba(116,194,188,.14),transparent 70%),var(--bg)}
+@media(max-width:768px){
+  .sp-kw .kw-container{padding:0 18px}
+  .sp-kw .kw-hero{padding:36px 0 28px}
+  .sp-kw .kw-lead{font-size:15.5px}
+  .sp-kw .kw-actions{flex-direction:column}
+  .sp-kw .kw-actions>*{width:100%;justify-content:center;text-align:center}
+  .sp-kw .kw-hero-img{max-height:300px}
+  .sp-kw .kw-about,.sp-kw .kw-levels-sec{padding:48px 0}
+  .sp-kw .kw-levels{grid-template-columns:1fr;gap:16px}
+  .sp-kw .kw-stats{gap:8px}
+  .sp-kw .kw-stats strong{font-size:28px}
+  .sp-kw .kw-stats span{font-size:11px}
+  .sp-kw .kw-cta{padding:64px 0 72px}
+}
