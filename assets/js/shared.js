@@ -812,8 +812,9 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function track(eventName,props){
+  if(typeof window.gtag==='function'){window.gtag('event',eventName.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,''),props||{});}
   if(typeof window.plausible==='function'){window.plausible(eventName,props?{props}:undefined);}
-  else{console.debug('[analytics] would track:',eventName,props||'');}
+  else if(typeof window.gtag!=='function'){console.debug('[analytics] would track:',eventName,props||'');}
 }
 document.addEventListener('click',function(e){
   if(e.target.closest('.open-modal'))track('Trial booking opened');
@@ -2989,7 +2990,7 @@ initMobileCarousel('membershipsSecondary','membershipsSecondaryDots','.membershi
 // stored and no banner shows until GA_MEASUREMENT_ID is filled in.
 // "Cookie-inställningar" in the footer reopens the banner so consent can be withdrawn.
 (function(){
-  var GA_MEASUREMENT_ID = '';
+  var GA_MEASUREMENT_ID = 'G-BPX3RMGTYD';
   if (!GA_MEASUREMENT_ID) return;
   var KEY = 'mg-cookie-consent';
   function getChoice(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
