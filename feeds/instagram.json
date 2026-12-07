@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "id": "18155821003559034",
+      "img": "feeds/instagram/18155821003559034.jpg",
+      "url": "https://www.instagram.com/reel/DgpWECdtoOX/",
+      "type": "VIDEO",
+      "caption": "Tre guld, två silver och en riktigt rolig söndag med vårt gäng från masters gym! 🥊 Den 28 november tävlade våra unga kickboxare för första…",
+      "timestamp": "2026-12-07T11:47:57+0000"
+    },
+    {
       "id": "18352415101283233",
       "img": "feeds/instagram/18352415101283233.jpg",
       "url": "https://www.instagram.com/reel/DgcV32YNx9u/",
@@ -55,14 +63,6 @@
       "type": "IMAGE",
       "caption": "Idag presenterar vi vår talang – Coach & Fighter Aws. Aws har varit tränare på Masters Gym i över två år och tävlar aktivt inom både kickbo…",
       "timestamp": "2026-10-15T11:15:37+0000"
-    },
-    {
-      "id": "17964665730338585",
-      "img": "feeds/instagram/17964665730338585.jpg",
-      "url": "https://www.instagram.com/p/DeeAthvtKnj/",
-      "type": "IMAGE",
-      "caption": "Idag presenterar vi en ny tränare på Masters Gym – Natalia, fighter, konstnär & yogainstruktör Natalia har varit en del av Masters Gym i tv…",
-      "timestamp": "2026-10-14T09:12:30+0000"
     }
   ]
 }
