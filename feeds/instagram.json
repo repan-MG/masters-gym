@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "id": "18142876135648472",
+      "img": "feeds/instagram/18142876135648472.jpg",
+      "url": "https://www.instagram.com/reel/DguR8JyNXXM/",
+      "type": "VIDEO",
+      "caption": "Vänta inte till januari med att komma igång igen. Så här innan jul och nyår, när det är mörkt ute och många är förkylda, räcker det fint me…",
+      "timestamp": "2026-12-09T09:44:04+0000"
+    },
+    {
       "id": "18155821003559034",
       "img": "feeds/instagram/18155821003559034.jpg",
       "url": "https://www.instagram.com/reel/DgpWECdtoOX/",
@@ -55,14 +63,6 @@
       "type": "VIDEO",
       "caption": "TRÄNA FÖRE JOBBET ELLER PÅ LUNCHEN – ENDAST 350 KR/MÅN! Vill du komma i bättre form, få mer energi och samtidigt ha kvällarna fria? Nu har…",
       "timestamp": "2026-11-10T12:12:57+0000"
-    },
-    {
-      "id": "18091091240218323",
-      "img": "feeds/instagram/18091091240218323.jpg",
-      "url": "https://www.instagram.com/p/Deg0OcENuOD/",
-      "type": "IMAGE",
-      "caption": "Idag presenterar vi vår talang – Coach & Fighter Aws. Aws har varit tränare på Masters Gym i över två år och tävlar aktivt inom både kickbo…",
-      "timestamp": "2026-10-15T11:15:37+0000"
     }
   ]
 }
