@@ -1089,9 +1089,9 @@ function isActiveRow(r,iso){
 // pills, card accent colour and legend can never drift apart.
 const SCHEDULE_CATS=[
   {key:'nyb',label:'Nybörjare',labelEn:'Beginner',cols:['nybörjare'],color:'#74C1BB'},
-  {key:'forts',label:'Fortsättning',labelEn:'Intermediate',cols:['fortsättning'],color:'#E0A64D'},
-  {key:'barn',label:'Barn & Junior',labelEn:'Kids & Junior',cols:['barn & junior'],color:'#C97BD1'},
-  {key:'oppna',label:'Alla nivåer',labelEn:'Open level',cols:['alla nivåer','öppna pass'],color:'#6FA3E0'}
+  {key:'forts',label:'Fortsättning',labelEn:'Intermediate',cols:['fortsättning'],color:'#F2A33A'},
+  {key:'barn',label:'Barn & Junior',labelEn:'Kids & Junior',cols:['barn & junior'],color:'#A985F5'},
+  {key:'oppna',label:'Alla nivåer',labelEn:'Open level',cols:['alla nivåer','öppna pass'],color:'#F2708E'}
 ];
 function getRowCats(r){
   const norm=t=>String(t).trim().replace(/\s+/g,' ').toLowerCase();

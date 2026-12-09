@@ -57,9 +57,9 @@ NEXT_MAX_PAGES = 4
 # Same colours and order as SCHEDULE_CATS in assets/js/shared.js.
 CATS = [
     ('nybörjare', 'Nybörjare', '#74C1BB'),
-    ('fortsättning', 'Fortsättning', '#E0A64D'),
-    ('barn & junior', 'Barn & Junior', '#C97BD1'),
-    ('alla nivåer', 'Alla nivåer', '#6FA3E0'),
+    ('fortsättning', 'Fortsättning', '#F2A33A'),
+    ('barn & junior', 'Barn & Junior', '#A985F5'),
+    ('alla nivåer', 'Alla nivåer', '#F2708E'),
 ]
 DAYS = ['måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag', 'söndag']
 MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli',
