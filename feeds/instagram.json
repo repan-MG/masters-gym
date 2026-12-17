@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "id": "18183566425451180",
+      "img": "feeds/instagram/18183566425451180.jpg",
+      "url": "https://www.instagram.com/p/DhCtxS1jRH_/",
+      "type": "CAROUSEL_ALBUM",
+      "caption": "När barnen blev tränare för en kväll på Masters Gym Vilken härlig avslutning vi fick på barnträningen igår! Efter ett välkomnande från trän…",
+      "timestamp": "2026-12-17T08:09:08+0000"
+    },
+    {
       "id": "18119969093018832",
       "img": "feeds/instagram/18119969093018832.jpg",
       "url": "https://www.instagram.com/reel/Dg7rSn5t7F7/",
@@ -55,14 +63,6 @@
       "type": "VIDEO",
       "caption": "God morgon, champs! Vilken dag på Swedish Open igår! Stort grattis till er som tog guld och silver. Ni visade ännu en gång vilken hög nivå…",
       "timestamp": "2026-11-29T09:49:24+0000"
-    },
-    {
-      "id": "18034947155681273",
-      "img": "feeds/instagram/18034947155681273.jpg",
-      "url": "https://www.instagram.com/p/Df4Roo1NrWQ/",
-      "type": "IMAGE",
-      "caption": "HAR DU FRISKVÅRDSBIDRAG KVAR? Låt det inte gå till spillo! Kom igång med kickboxning, thaiboxning och fysträning hos oss på Masters Gym! AN…",
-      "timestamp": "2026-11-18T10:23:00+0000"
     }
   ]
 }
