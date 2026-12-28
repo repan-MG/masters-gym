@@ -18,6 +18,7 @@ import io
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -58,6 +59,11 @@ def main():
     )
     try:
         data = get_json(url).get("data", [])
+    except urllib.error.HTTPError as e:
+        # Instagram explains the reason (e.g. expired token) in the body.
+        reason = e.read().decode("utf-8", "replace").replace(TOKEN, "***")[:500]
+        print(f"::error::Instagram API request failed: {e} {' '.join(reason.split())}")
+        return 1
     except Exception as e:  # noqa: BLE001
         print(f"ERROR: Instagram API request failed: {e}", file=sys.stderr)
         return 1

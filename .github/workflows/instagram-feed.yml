@@ -35,7 +35,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
         run: |
           if [ -z "$IG_ACCESS_TOKEN" ]; then echo "No IG token yet, skipping refresh."; exit 0; fi
-          if [ -z "$GH_TOKEN" ]; then echo "::warning::GH_SECRETS_PAT missing, cannot store refreshed token."; exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then echo "::error::GH_SECRETS_PAT is missing, so the Instagram token cannot be renewed and will expire within 60 days."; exit 1; fi
           NEW=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_ACCESS_TOKEN" | python3 -c "import sys,json;print(json.load(sys.stdin)['access_token'])") || { echo "::error::Instagram token refresh failed"; exit 1; }
           echo "::add-mask::$NEW"
           gh secret set IG_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"
